@@ -33,6 +33,7 @@ const onBreakpoint = (change: () => void) => {
 
 const MENTIONS_PALETTE_AFTER = 1400;
 const MENTIONS_PALETTE_FOR = 2400;
+const SPEAKS_AFTER = 100;
 
 const resolve = (context: IslandContext): IslandState =>
   islandStates.find((state) => state.when?.(context) ?? true) ?? islandStates.at(-1)!;
@@ -71,14 +72,16 @@ export function DynamicIsland() {
   }, []);
 
   useEffect(() => {
-    if (paletteOpen) window.clearTimeout(mention.current);
+    if (!paletteOpen) return;
+    window.clearTimeout(mention.current);
+    useIslandStore.getState().dismiss(hint.id);
   }, [paletteOpen]);
 
   const announcement = presented.findLast((raised) => raised.message);
 
   useEffect(() => {
     if (!announcement?.message) return;
-    const speaking = window.setTimeout(() => setSpoken(announcement.message ?? ''));
+    const speaking = window.setTimeout(() => setSpoken(announcement.message ?? ''), SPEAKS_AFTER);
     return () => {
       window.clearTimeout(speaking);
       setSpoken('');

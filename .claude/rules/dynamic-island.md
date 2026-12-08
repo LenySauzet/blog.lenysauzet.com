@@ -46,7 +46,7 @@ What the shape forces, none of it obvious:
   `lib/commands/keys.ts`, ⌘ on Apple systems and Ctrl elsewhere.
 - **The drawing is `aria-hidden`, so what it says is spoken elsewhere**: a state with a
   `message` (an announcement) is read by a `role="status"` region beside the button,
-  set a tick after it clears so the same message raised twice is read twice. The
+  set 100ms after it clears so the same message raised twice is read twice. The
   button says it opens a dialog and whether it is open.
 - **A button centres its text**, so the island's content wrapper undoes it once
   rather than every multi-line state fighting the same browser default.
