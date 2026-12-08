@@ -16,6 +16,9 @@ as `callout-surface` is by `--callout`. Token tables live in
 `.cursor/rules/tokens.mdc`; the definitions live in `app/globals.css`. The rules
 that neither file makes obvious:
 
+- **The body is set in Geist** (`font-display` in `document.ts`): without it, any text
+  that does not name its font falls back to the system font, as the palette, captions and
+  callouts once did.
 - **`--base-hue` is the only knob.** Every themed oklch token derives from it, syntax
   highlighting included; only the status colours (`--destructive`, `--success`,
   `--warning`) keep fixed hues, since a warning must not turn blue with the accent. Retheming the site is one line, so never hardcode a colour that
