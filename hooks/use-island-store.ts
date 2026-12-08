@@ -18,6 +18,7 @@ interface IslandStore {
 
 const lifetimes = new Map<string, number>();
 const expiries = new Map<string, number>();
+const held = new Set<string>();
 
 const stop = (id: string) => {
   window.clearTimeout(expiries.get(id));
@@ -27,6 +28,12 @@ const stop = (id: string) => {
 const forget = (id: string) => {
   stop(id);
   lifetimes.delete(id);
+};
+
+const time = (id: string) => {
+  const ttl = lifetimes.get(id);
+  if (ttl === undefined || expiries.has(id)) return;
+  expiries.set(id, window.setTimeout(() => useIslandStore.getState().dismiss(id), ttl));
 };
 
 export const useIslandStore = create<IslandStore>((set, get) => ({
@@ -45,7 +52,7 @@ export const useIslandStore = create<IslandStore>((set, get) => ({
 
     if (!ttl) return;
     lifetimes.set(state.id, ttl);
-    get().release(state.id);
+    if (!held.has(state.id)) time(state.id);
   },
 
   dismiss: (id) => {
@@ -55,12 +62,14 @@ export const useIslandStore = create<IslandStore>((set, get) => ({
     if (presented.length !== get().presented.length) set({ presented });
   },
 
-  hold: stop,
+  hold: (id) => {
+    held.add(id);
+    stop(id);
+  },
 
   release: (id) => {
-    const ttl = lifetimes.get(id);
-    if (ttl === undefined || expiries.has(id)) return;
-    expiries.set(id, window.setTimeout(() => get().dismiss(id), ttl));
+    held.delete(id);
+    time(id);
   },
 
   setPost: (post) => set({ post }),

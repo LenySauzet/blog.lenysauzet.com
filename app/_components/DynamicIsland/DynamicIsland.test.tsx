@@ -29,6 +29,8 @@ const scrollDown = () => readTo(0.5);
 
 afterEach(() => {
   resetPageScroll();
+  useIslandStore.getState().release('announcement');
+  useIslandStore.getState().dismiss('announcement');
   useIslandStore.setState({ presented: [], post: null });
   useCmdkStore.setState({ isOpen: false });
   pathname = '/';
@@ -359,5 +361,18 @@ describe('DynamicIsland', () => {
     fireEvent.pointerLeave(island());
     await vi.advanceTimersByTimeAsync(3000);
     await settlesOn('Leny');
+  });
+  it('keeps an announcement while the island is focused, whatever the pointer does', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    render(<DynamicIsland />);
+    await pastTheGreeting();
+
+    fireEvent.focus(island());
+    act(() => announce('Link copied'));
+    fireEvent.pointerEnter(island());
+    fireEvent.pointerLeave(island());
+    await vi.advanceTimersByTimeAsync(5000);
+
+    expect(island()).toHaveTextContent('Link copied');
   });
 });

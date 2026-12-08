@@ -7,6 +7,7 @@ import { useIslandStore } from './use-island-store';
 const state: IslandState = { id: 'probe', render: () => null };
 
 afterEach(() => {
+  useIslandStore.getState().release('probe');
   useIslandStore.getState().dismiss('probe');
   vi.useRealTimers();
 });
@@ -50,6 +51,16 @@ describe('useIslandStore', () => {
 
     useIslandStore.getState().release('probe');
     vi.advanceTimersByTime(60_000);
+
+    expect(useIslandStore.getState().presented).toEqual([state]);
+  });
+  it('keeps waiting for a presence raised, or raised again, while it is held', () => {
+    vi.useFakeTimers();
+    useIslandStore.getState().hold('probe');
+
+    useIslandStore.getState().present(state, { ttl: 1000 });
+    useIslandStore.getState().present(state, { ttl: 1000 });
+    vi.advanceTimersByTime(5000);
 
     expect(useIslandStore.getState().presented).toEqual([state]);
   });

@@ -92,6 +92,11 @@ export function DynamicIsland() {
   const resolved = presented.at(-1) ?? resolve(context);
   const state = useOpening(resolved, resting);
 
+  const pointed = useRef(false);
+  const focused = useRef(false);
+
+  useEffect(() => () => useIslandStore.getState().release(ANNOUNCEMENT), []);
+
   const point = () => {
     window.clearTimeout(mention.current);
     useIslandStore.getState().dismiss(hint.id);
@@ -101,6 +106,7 @@ export function DynamicIsland() {
   };
 
   const leave = () => {
+    if (pointed.current || focused.current) return;
     useIslandStore.getState().release(ANNOUNCEMENT);
     setHovered(false);
   };
@@ -124,14 +130,24 @@ export function DynamicIsland() {
         aria-haspopup="dialog"
         aria-expanded={paletteOpen}
         onClick={() => setIsOpen(true)}
-        onPointerEnter={point}
-        onPointerLeave={leave}
+        onPointerEnter={() => {
+          pointed.current = true;
+          point();
+        }}
+        onPointerLeave={() => {
+          pointed.current = false;
+          leave();
+        }}
         onFocus={() => {
           // The palette returns focus to whatever opened it: that is not the reader pointing.
           if (useCmdkStore.getState().returningFocus) return;
+          focused.current = true;
           point();
         }}
-        onBlur={leave}
+        onBlur={() => {
+          focused.current = false;
+          leave();
+        }}
         className="group inline-flex cursor-pointer outline-none transition-[scale] duration-200 hover:scale-[1.02] active:scale-[0.97] motion-reduce:transition-none motion-reduce:hover:scale-100 motion-reduce:active:scale-100"
       >
         <motion.div
