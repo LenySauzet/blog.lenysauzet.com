@@ -1,11 +1,12 @@
 import { postExists } from '@/lib/posts/post-exists';
-import { viewCounterOf } from '@/lib/services/views';
+import { viewCounterOf, type ViewsResponse } from '@/lib/services/views';
 
 const countView = viewCounterOf(process.env.KV_REST_API_URL, process.env.KV_REST_API_TOKEN);
 
 const NO_STORE = { 'Cache-Control': 'no-store' };
 
-const answer = (views: number | null, status = 200) => Response.json({ views }, { status, headers: NO_STORE });
+const answer = (views: ViewsResponse['views'], status = 200) =>
+  Response.json({ views } satisfies ViewsResponse, { status, headers: NO_STORE });
 
 export async function POST(_request: Request, { params }: RouteContext<'/api/views/[slug]'>) {
   const { slug } = await params;
