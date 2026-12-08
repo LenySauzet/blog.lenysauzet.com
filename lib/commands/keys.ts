@@ -26,8 +26,8 @@ const keyOf = ({ key, code }: Chord) => {
 export function chordKey(event: Chord, platform: Platform) {
   const modifier =
     platform === 'apple' ? event.metaKey && !event.ctrlKey : event.ctrlKey && !event.metaKey;
-  const disturbed =
-    event.altKey || event.shiftKey || event.repeat || event.isComposing || event.defaultPrevented;
+  if (!modifier || event.altKey || event.shiftKey || event.repeat || event.isComposing) return;
 
-  return modifier && !disturbed ? keyOf(event) : undefined;
+  const key = keyOf(event);
+  return event.defaultPrevented && key !== TOGGLE_KEY ? undefined : key;
 }

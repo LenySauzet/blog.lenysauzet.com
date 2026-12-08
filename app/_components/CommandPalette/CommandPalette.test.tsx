@@ -102,6 +102,9 @@ describe('CommandPalette', () => {
     await user.keyboard('{Control>}k{/Control}');
     await screen.findByRole('dialog');
     expect(screen.getByText('Ctrl+D')).toBeInTheDocument();
+
+    await user.keyboard('{Control>}k{/Control}');
+    expect(useCmdkStore.getState().isOpen).toBe(false);
   });
 
   it('marks a palette the keyboard is driving, until a touch', async () => {

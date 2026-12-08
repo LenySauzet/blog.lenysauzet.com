@@ -23,6 +23,12 @@ describe('chordKey', () => {
     expect(chordKey(chord({}), 'other')).toBeUndefined();
   });
 
+  it('still toggles the palette on a key cmdk has handled, its Ctrl+K moving the selection', () => {
+    const handled = chord({ key: 'k', code: 'KeyK', metaKey: false, ctrlKey: true, defaultPrevented: true });
+
+    expect(chordKey(handled, 'other')).toBe('k');
+  });
+
   it('ignores a key held down, another modifier, a composition and a key already handled', () => {
     for (const disturbance of [
       { repeat: true },

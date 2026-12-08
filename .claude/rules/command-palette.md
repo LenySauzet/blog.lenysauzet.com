@@ -83,7 +83,7 @@ exists or the keyboard is driving**: cmdk always selects a row, which under a fi
 alone is no cursor and read as one row stuck lit, so it takes `any-pointer-fine` (a
 tablet with a trackpad keeps it) or `data-keyed`, which the root sets on any key and a
 touch clears. Any key, not the arrows alone: a query typed on a phone makes Enter run
-the first row, and cmdk also moves on Ctrl+N and Ctrl+P. The selection is the only focus
+the first row, and cmdk also moves on Ctrl+N, Ctrl+P, Ctrl+J and Ctrl+K. The selection is the only focus
 indicator there, DOM focus staying in the box; **`CommandHint` names what a row says on
 its right** and lifts it with the selection the way a shortcut does, since the one thing
 on the line that does not answer the selection reads as disabled (it is exported as a
@@ -121,8 +121,11 @@ primitive's sits under `any-pointer-fine` and `in-data-keyed`, which `cn()` keep
 a plain `data-selected:` one, and wins wherever those apply.
 
 **Shortcuts are read by `lib/commands/keys.ts`**: ⌘ on Apple systems and Ctrl
-elsewhere, never both, a held key, Alt, Shift and a composition ignored, a letter read
-from `code` when the layout's `key` is not Latin. The rows label them with that
+elsewhere, never both, a held key, Alt, Shift, a composition and a key already handled
+ignored, a letter read from `code` when the layout's `key` is not Latin. The toggle is
+the exception to the last: cmdk's vim bindings take Ctrl+K as a move up and prevent it,
+and the palette must still close on it. With the palette open, ⌘↑ is cmdk's jump to
+the first row rather than Go to top. The rows label them with that
 modifier and hide them under a coarse pointer. ⌘D, ⌘S and ⌘L take over the browser's
 own on purpose.
 
