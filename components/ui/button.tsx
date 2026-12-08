@@ -16,7 +16,7 @@ const buttonVariants = cva(
       variant: {
         default: `bg-primary text-primary-foreground ${BEVEL} ${GLOW}`,
         outline:
-          "glass-rim relative border-border bg-card text-foreground shadow-(--shadow-pill) supports-[color:oklch(from_red_l_c_h)]:border-0 [--rim-highlight:0.16] [--rim-ink:var(--foreground)]",
+          "glass-rim relative border-border bg-card text-foreground shadow-(--shadow-pill) supports-[color:oklch(from_red_l_c_h)]:border-0 [--rim-highlight:0.16] [--rim-ink:var(--foreground)] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
         secondary:
           "bg-secondary text-secondary-foreground hover:bg-secondary/80 aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
         ghost:

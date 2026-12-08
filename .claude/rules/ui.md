@@ -46,7 +46,9 @@ Sized for prose (`text-sm px-3 py-1 rounded-lg`) and carrying four tinted status
 - Ghost sits on `text-subtle-foreground`; default and lg pad by `px-3` and `px-3.5`.
 - **Outline is the shell's button**, the portfolio's glass pill: `bg-card` under the
   island's `glass-rim` and `--shadow-pill`, set per theme, the border kept only where
-  relative colour cannot draw the rim. The error page's Try again wears it; the bevelled
+  relative colour cannot draw the rim. With that border gone, its focus is the island's
+  full ring with an offset, not the base's faint one. It answers the press, not the
+  hover, as the portfolio's does. The error page's Try again wears it; the bevelled
   default stays the button a post writes with.
 
 **`components/ui/card.tsx` is intentionally customized** beyond the CLI output, like
