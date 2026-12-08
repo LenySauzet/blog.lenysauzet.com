@@ -8,7 +8,7 @@ export default async function Page() {
   const posts = await getPosts();
 
   return (
-    <div className="grid min-h-dvh grid-cols-1 lg:grid-cols-2">
+    <div className="grid min-h-dvh grid-cols-1 overflow-x-clip lg:grid-cols-2">
       <IndexSection />
       <div className="flex flex-col">
         <PostsList

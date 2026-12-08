@@ -30,7 +30,7 @@ function LinkList({ children }: { children: ReactNode }) {
 
 export function SiteFooter({ readings, className }: { readings: Reading[]; className?: string }) {
   return (
-    <footer className={cn('flex flex-col gap-8 overflow-x-clip pt-8', className)}>
+    <footer className={cn('flex flex-col gap-8 pt-8', className)}>
       <section aria-labelledby="metadata-heading" className="flex flex-col gap-4">
         <h2 id="metadata-heading" className={LABEL}>
           Metadata
