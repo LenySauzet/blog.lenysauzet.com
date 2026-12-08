@@ -82,8 +82,9 @@ element**: that force-applies dark and breaks the toggle. It was a bug once; don
 reintroduce it. `:root` is light, `.dark` overrides, both in `app/globals.css`.
 
 The theme is switched from the palette, with ⌘D. `<html
-suppressHydrationWarning>` plus next-themes' injected script avoids the flash. Mobile
-chrome colour follows the OS via the `themeColor` viewport export, not the toggle.
+suppressHydrationWarning>` plus next-themes' injected script avoids the flash. The
+browser chrome takes the body's computed background (`ThemeColor`), a frame after the
+theme or the accent changes: the accent rotates `--base-hue`, which tints the background.
 
 ## Status pages
 
