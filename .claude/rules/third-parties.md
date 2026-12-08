@@ -4,9 +4,13 @@ paths:
   - "lib/services/supporters.ts"
   - "app/api/supporters/**"
   - "components/prose/SupportCallout/**"
+  - "lib/services/views.ts"
+  - "app/api/views/**"
+  - "lib/posts/post-exists.ts"
+  - "components/shared/SiteFooter/ViewCount.tsx"
 ---
 
-# Third parties: cal.com and Buy Me a Coffee
+# Third parties: cal.com, Buy Me a Coffee and Upstash
 
 **Booking is one row in `Tools` and nothing else.** `lib/services/booking.ts` is the whole of
 it: the command's `run` hands it the theme the palette already carries, and cal.com's
@@ -70,3 +74,19 @@ reads as a duplication bug. **jsdom cannot reach the motion**: `vitest-setup` fo
 reduced motion and Motion caches it at module scope, so the loop and the ramps are
 verified in a browser. The rest is tested in jsdom: the names, the total, the empty and
 failed states, the reduced-motion fallback and the repeat arithmetic.
+
+**Views are one `INCR` per page load, reloads included, and nothing else.** The author
+chose it: no rate limit, no visitor fingerprint, no cookie, and a reader who reloads
+sees the count move. The store is the Upstash Redis `blog-views` (Pay As You Go, capped
+at $20 a month, stopped rather than billed past it), wired by the Vercel integration as
+`KV_REST_API_URL` and `KV_REST_API_TOKEN`, sensitive, so Preview and Production only:
+locally and in tests there is no counter and the footer reads `-`.
+
+- **The route refuses a slug with no `.mdx` behind it**, or anyone could fill the store
+  with keys. `dynamicParams = false` does not do it: measured, a POST to an unknown slug
+  still reaches the handler, so `postExists` checks the file, and
+  `outputFileTracingIncludes` ships `content/*.mdx` with the function.
+- **The count is asked from the browser**, after load, as the pages are static: a bot
+  that does not run the page and a prefetched link count nothing.
+- **The store is asked once, for two seconds.** The SDK retries five times by default,
+  and an `INCR` retried after a reply that was lost counts the view twice.

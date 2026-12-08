@@ -27,6 +27,7 @@
     "@next/mdx": "16.3.6",
     "@shikijs/transformers": "^4.3.1",
     "@types/mdx": "^2.0.14",
+    "@upstash/redis": "^1.41.1",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",

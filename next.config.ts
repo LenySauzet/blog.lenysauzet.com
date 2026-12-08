@@ -26,6 +26,9 @@ const withMDX = createMDX({
 
 const nextConfig: NextConfig = {
   pageExtensions: ['js', 'jsx', 'md', 'mdx', 'ts', 'tsx'],
+  outputFileTracingIncludes: {
+    '/api/views/\\[slug\\]': ['./content/*.mdx'],
+  },
   images: {
     // Next 16 coerces any quality outside this list.
     qualities: [75, 100],

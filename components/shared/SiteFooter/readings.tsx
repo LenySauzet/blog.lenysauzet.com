@@ -9,6 +9,7 @@ import { cn } from '@/lib/utils';
 
 import { Browser, Clock, Dimensions } from './LiveReadings';
 import { FOOTER_LINK, type Reading } from './SiteFooter';
+import { ViewCount } from './ViewCount';
 
 const MONO_LINK = cn(FOOTER_LINK, 'font-mono');
 
@@ -61,6 +62,7 @@ export function postReadings({ slug, date, updated, minutes }: PostReadingsOptio
     { label: 'Published', value: dayOf(date) },
     { label: 'Updated', value: updated ? dayOf(updated) : '-' },
     { label: 'Reading time', value: `${minutes} min` },
+    { label: 'Views', value: <ViewCount slug={slug} /> },
     {
       label: 'Source',
       value: (
