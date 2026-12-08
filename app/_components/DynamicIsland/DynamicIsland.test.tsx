@@ -344,4 +344,20 @@ describe('DynamicIsland', () => {
     expect(screen.getByRole('status')).toBeEmptyDOMElement();
     await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('Link copied'));
   });
+  it('keeps an announcement while it is pointed at, and lets it go after', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    render(<DynamicIsland />);
+    await pastTheGreeting();
+
+    act(() => announce('Link copied'));
+    await settlesOn('Link copied');
+
+    fireEvent.pointerEnter(island());
+    await vi.advanceTimersByTimeAsync(5000);
+    expect(island()).toHaveTextContent('Link copied');
+
+    fireEvent.pointerLeave(island());
+    await vi.advanceTimersByTimeAsync(3000);
+    await settlesOn('Leny');
+  });
 });

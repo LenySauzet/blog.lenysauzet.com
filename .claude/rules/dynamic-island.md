@@ -44,6 +44,9 @@ What the shape forces, none of it obvious:
   calls off the visit to come, or ends the one under way, and from then on the hint
   shows only while pointed or focused. It names the shortcut through
   `lib/commands/keys.ts`, ⌘ on Apple systems and Ctrl elsewhere.
+- **An announcement waits while it is pointed at or focused**: the store's `hold` stops
+  its clock and `release` gives it its whole time again, so a message being read is not
+  taken away under the pointer.
 - **The drawing is `aria-hidden`, so what it says is spoken elsewhere**: a state with a
   `message` (an announcement) is read by a `role="status"` region beside the button,
   set 100ms after it clears so the same message raised twice is read twice. The

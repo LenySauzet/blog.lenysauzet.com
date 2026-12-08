@@ -14,6 +14,7 @@ import { MORPH } from './motion';
 import { Presentation } from './Presentation';
 import { INSET } from './shape';
 import { islandStates } from './states';
+import { ANNOUNCEMENT } from './states/announcement';
 import { hint } from './states/hint';
 import { resting } from './states/resting';
 import type { IslandContext, IslandState } from './types';
@@ -94,8 +95,14 @@ export function DynamicIsland() {
   const point = () => {
     window.clearTimeout(mention.current);
     useIslandStore.getState().dismiss(hint.id);
+    useIslandStore.getState().hold(ANNOUNCEMENT);
     setWidthWhenPointed(pill.current?.offsetWidth);
     setHovered(true);
+  };
+
+  const leave = () => {
+    useIslandStore.getState().release(ANNOUNCEMENT);
+    setHovered(false);
   };
 
   return (
@@ -118,13 +125,13 @@ export function DynamicIsland() {
         aria-expanded={paletteOpen}
         onClick={() => setIsOpen(true)}
         onPointerEnter={point}
-        onPointerLeave={() => setHovered(false)}
+        onPointerLeave={leave}
         onFocus={() => {
           // The palette returns focus to whatever opened it: that is not the reader pointing.
           if (useCmdkStore.getState().returningFocus) return;
           point();
         }}
-        onBlur={() => setHovered(false)}
+        onBlur={leave}
         className="group inline-flex cursor-pointer outline-none transition-[scale] duration-200 hover:scale-[1.02] active:scale-[0.97] motion-reduce:transition-none motion-reduce:hover:scale-100 motion-reduce:active:scale-100"
       >
         <motion.div

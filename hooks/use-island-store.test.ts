@@ -6,7 +6,10 @@ import { useIslandStore } from './use-island-store';
 
 const state: IslandState = { id: 'probe', render: () => null };
 
-afterEach(() => useIslandStore.setState({ presented: [] }));
+afterEach(() => {
+  useIslandStore.getState().dismiss('probe');
+  vi.useRealTimers();
+});
 
 describe('useIslandStore', () => {
   it('dismisses what it presented', () => {
@@ -25,5 +28,29 @@ describe('useIslandStore', () => {
 
     expect(listener).not.toHaveBeenCalled();
     unsubscribe();
+  });
+  it('keeps a held presence past its time, then gives it its time again once released', () => {
+    vi.useFakeTimers();
+    useIslandStore.getState().present(state, { ttl: 1000 });
+
+    useIslandStore.getState().hold('probe');
+    vi.advanceTimersByTime(5000);
+    expect(useIslandStore.getState().presented).toEqual([state]);
+
+    useIslandStore.getState().release('probe');
+    vi.advanceTimersByTime(999);
+    expect(useIslandStore.getState().presented).toEqual([state]);
+    vi.advanceTimersByTime(1);
+    expect(useIslandStore.getState().presented).toEqual([]);
+  });
+
+  it('releases nothing it was never told to time', () => {
+    vi.useFakeTimers();
+    useIslandStore.getState().present(state);
+
+    useIslandStore.getState().release('probe');
+    vi.advanceTimersByTime(60_000);
+
+    expect(useIslandStore.getState().presented).toEqual([state]);
   });
 });

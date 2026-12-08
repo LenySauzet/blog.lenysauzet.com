@@ -6,7 +6,7 @@ import { useIslandStore } from '@/hooks/use-island-store';
 import type { IslandState } from '../types';
 
 const DWELL = 2600;
-const ANNOUNCEMENT = 'announcement';
+export const ANNOUNCEMENT = 'announcement';
 
 export function announce(message: string, icon: IconSvgElement = Tick02Icon) {
   const state: IslandState = {
