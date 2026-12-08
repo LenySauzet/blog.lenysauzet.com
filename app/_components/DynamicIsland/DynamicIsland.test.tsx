@@ -285,4 +285,44 @@ describe('DynamicIsland', () => {
 
     expect(useCmdkStore.getState().isOpen).toBe(true);
   });
+  it('names the shortcut of the system it runs on', async () => {
+    vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue('Mozilla/5.0 (Windows NT 10.0; Win64; x64)');
+    const user = userEvent.setup();
+    render(<DynamicIsland />);
+
+    await user.hover(island());
+
+    await settlesOn('Click or Ctrl+K for commands');
+  });
+
+  it('calls off its visit when the palette is opened before it', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    render(<DynamicIsland />);
+    await settlesOn('Leny');
+
+    act(() => useCmdkStore.setState({ isOpen: true }));
+    act(() => useCmdkStore.setState({ isOpen: false }));
+    await vi.advanceTimersByTimeAsync(2000);
+
+    expect(island()).not.toHaveTextContent('for commands');
+  });
+
+  it('says it opens a dialog, and whether it is open', () => {
+    render(<DynamicIsland />);
+
+    expect(island()).toHaveAttribute('aria-haspopup', 'dialog');
+    expect(island()).toHaveAttribute('aria-expanded', 'false');
+
+    act(() => useCmdkStore.setState({ isOpen: true }));
+
+    expect(island()).toHaveAttribute('aria-expanded', 'true');
+  });
+
+  it('reads an announcement aloud, its drawing being hidden', async () => {
+    render(<DynamicIsland />);
+
+    act(() => announce('Link copied'));
+
+    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('Link copied'));
+  });
 });

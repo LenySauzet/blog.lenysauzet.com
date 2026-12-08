@@ -20,6 +20,7 @@ export interface IslandState {
   /** The pill's own, in pixels, for a state that is not pill-shaped. */
   radius?: number;
   inert?: boolean;
+  message?: string;
   when?: (context: IslandContext) => boolean;
   render: (context: IslandContext) => ReactNode;
 }

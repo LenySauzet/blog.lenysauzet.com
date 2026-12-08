@@ -45,6 +45,8 @@ export function DynamicIsland() {
   const post = useIslandStore((state) => state.post);
   const presented = useIslandStore((state) => state.presented);
   const setIsOpen = useCmdkStore((state) => state.setIsOpen);
+  const paletteOpen = useCmdkStore((state) => state.isOpen);
+  const [spoken, setSpoken] = useState('');
   const { atTop, finished } = useScrollTracking();
   const still = useReducedMotion();
   const atTheHead = useSyncExternalStore(
@@ -67,6 +69,21 @@ export function DynamicIsland() {
     );
     return () => window.clearTimeout(mention.current);
   }, []);
+
+  useEffect(() => {
+    if (paletteOpen) window.clearTimeout(mention.current);
+  }, [paletteOpen]);
+
+  const announcement = presented.findLast((raised) => raised.message);
+
+  useEffect(() => {
+    if (!announcement?.message) return;
+    const speaking = window.setTimeout(() => setSpoken(announcement.message ?? ''));
+    return () => {
+      window.clearTimeout(speaking);
+      setSpoken('');
+    };
+  }, [announcement]);
 
   const resolved = presented.at(-1) ?? resolve(context);
   const state = useOpening(resolved, resting);
@@ -94,6 +111,8 @@ export function DynamicIsland() {
       <button
         type="button"
         aria-label="Open the command palette"
+        aria-haspopup="dialog"
+        aria-expanded={paletteOpen}
         onClick={() => setIsOpen(true)}
         onPointerEnter={point}
         onPointerLeave={() => setHovered(false)}
@@ -130,6 +149,9 @@ export function DynamicIsland() {
           </div>
         </motion.div>
       </button>
+      <p role="status" className="sr-only">
+        {spoken}
+      </p>
     </motion.div>
   );
 }

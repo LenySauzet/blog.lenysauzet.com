@@ -40,8 +40,14 @@ What the shape forces, none of it obvious:
   hit area with it; on the pill they would reach past their own target and bring the
   oscillation back.
 - **The hint is for a reader who has not found the island yet.** It visits once after
-  load, unless the island is pointed at or focused first: that calls off the visit to
-  come, or ends the one under way, and from then on the hint shows only while pointed or focused.
+  load, unless the island is pointed at or focused first, or the palette opened: that
+  calls off the visit to come, or ends the one under way, and from then on the hint
+  shows only while pointed or focused. It names the shortcut through
+  `lib/commands/keys.ts`, ⌘ on Apple systems and Ctrl elsewhere.
+- **The drawing is `aria-hidden`, so what it says is spoken elsewhere**: a state with a
+  `message` (an announcement) is read by a `role="status"` region beside the button,
+  set a tick after it clears so the same message raised twice is read twice. The
+  button says it opens a dialog and whether it is open.
 - **A button centres its text**, so the island's content wrapper undoes it once
   rather than every multi-line state fighting the same browser default.
 - **A state that reports on something else goes `inert`**, and the positioner is

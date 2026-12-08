@@ -11,6 +11,7 @@ const ANNOUNCEMENT = 'announcement';
 export function announce(message: string, icon: IconSvgElement = Tick02Icon) {
   const state: IslandState = {
     id: ANNOUNCEMENT,
+    message,
     render: () => (
       <div className="flex w-full items-center justify-center gap-2 px-3">
         <HugeiconsIcon
