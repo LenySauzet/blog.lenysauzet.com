@@ -73,7 +73,7 @@ fresh one per scroll event re-renders both of them sixty times a second to say
 nothing changed, which measured 189ms of scripting over 300 frames against 79ms
 once it stopped.
 
-`components/ui/command.tsx` is customized beyond the CLI output seven times over: its
+`components/ui/command.tsx` is customized beyond the CLI output nine times over: its
 `CommandInput` is a bare box laid out inline rather than through `InputGroup`, no
 leading icon, with a `hint` slot at the end of its row; **rows rest on the body tier and
 the selected one steps up to `--foreground` on a faint wash**, never the accent, which
