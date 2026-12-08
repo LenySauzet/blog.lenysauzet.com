@@ -111,7 +111,7 @@ export default async function Page({
         <PostFooter />
         <SiteFooter
           readings={postReadings({ slug, date: metadata.date, updated: metadata.updated, minutes })}
-          className="mx-auto w-full max-w-3xl pb-32"
+          className="mx-auto mt-12 w-full max-w-3xl pb-24"
         />
       </article>
     );
