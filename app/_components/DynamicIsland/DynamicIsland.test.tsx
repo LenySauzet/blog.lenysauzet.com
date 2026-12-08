@@ -113,6 +113,17 @@ describe('DynamicIsland', () => {
     expect(island()).not.toHaveTextContent('for commands');
   });
 
+  it('ends a visit under way when the palette opens', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    render(<DynamicIsland />);
+    await vi.advanceTimersByTimeAsync(2000);
+    await settlesOn('for commands');
+
+    act(() => useCmdkStore.setState({ isOpen: true }));
+
+    await waitFor(() => expect(island()).not.toHaveTextContent('for commands'));
+  });
+
   it('lets a hint under way go the moment the pointer leaves', async () => {
     vi.useFakeTimers();
     render(<DynamicIsland />);
@@ -284,5 +295,53 @@ describe('DynamicIsland', () => {
     await user.click(island());
 
     expect(useCmdkStore.getState().isOpen).toBe(true);
+  });
+  it.each([
+    ['Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)', 'Click or ⌘K for commands'],
+    ['Mozilla/5.0 (Windows NT 10.0; Win64; x64)', 'Click or Ctrl+K for commands'],
+  ])('names the shortcut of the system it runs on: %s', async (userAgent, hint) => {
+    vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(userAgent);
+    const user = userEvent.setup();
+    render(<DynamicIsland />);
+
+    await user.hover(island());
+
+    await settlesOn(hint);
+  });
+
+  it('calls off its visit when the palette is opened before it', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    render(<DynamicIsland />);
+    await settlesOn('Leny');
+
+    act(() => useCmdkStore.setState({ isOpen: true }));
+    act(() => useCmdkStore.setState({ isOpen: false }));
+    await vi.advanceTimersByTimeAsync(2000);
+
+    expect(island()).not.toHaveTextContent('for commands');
+  });
+
+  it('says it opens a dialog, and whether it is open', () => {
+    render(<DynamicIsland />);
+
+    expect(island()).toHaveAttribute('aria-haspopup', 'dialog');
+    expect(island()).toHaveAttribute('aria-expanded', 'false');
+
+    act(() => useCmdkStore.setState({ isOpen: true }));
+
+    expect(island()).toHaveAttribute('aria-expanded', 'true');
+  });
+
+  it('reads an announcement aloud, and again when it is raised again', async () => {
+    render(<DynamicIsland />);
+
+    act(() => announce('Link copied'));
+
+    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('Link copied'));
+
+    act(() => announce('Link copied'));
+
+    expect(screen.getByRole('status')).toBeEmptyDOMElement();
+    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('Link copied'));
   });
 });
