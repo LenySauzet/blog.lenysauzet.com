@@ -94,7 +94,7 @@ function CommandDialog({
             >
               <Panel
                 className={cn(
-                  "fixed top-[20%] left-1/2 z-110 w-[600px] max-w-[95vw] -translate-x-1/2 touch-pinch-zoom overflow-hidden rounded-xl border border-muted-foreground/15 bg-card/75 text-sm text-popover-foreground outline-none backdrop-blur-(--dialog-blur) backdrop-saturate-[115%]",
+                  "glass-rim fixed top-[20%] left-1/2 z-110 w-[600px] max-w-[95vw] -translate-x-1/2 touch-pinch-zoom overflow-hidden rounded-xl border border-muted-foreground/15 supports-[color:oklch(from_red_l_c_h)]:border-0 [--rim-highlight:0.16] [--rim-ink:var(--foreground)] bg-card/75 text-sm text-popover-foreground outline-none backdrop-blur-(--dialog-blur) backdrop-saturate-[115%]",
                   className
                 )}
                 initial={away}
@@ -136,7 +136,7 @@ function CommandInput({
 }) {
   return (
     <div data-slot="command-input-wrapper">
-      <div className="flex h-[55px] items-center gap-3 border-b-[1.5px] border-foreground/10 px-[18px]">
+      <div className="mx-(--rim-width) flex h-[55px] items-center gap-3 border-b-[1.5px] border-foreground/10 px-[calc(18px-var(--rim-width))]">
         <CommandPrimitive.Input
           data-slot="command-input"
           name="search"
