@@ -1,18 +1,22 @@
 import { act, render } from '@testing-library/react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { useHue } from '@/hooks/use-hue';
+import { DEFAULT_HUE } from '@/lib/theme/hues';
 
 import { ThemeColor } from './ThemeColor';
 
 const theme = vi.hoisted(() => ({ resolvedTheme: 'dark' }));
 vi.mock('next-themes', () => ({ useTheme: () => theme }));
+vi.mock('@/lib/theme/hex', () => ({ hexOf: (color: string) => color }));
 
 const metas = () => [...document.querySelectorAll('meta[name="theme-color"]')].map((meta) => meta.getAttribute('content'));
 const paint = (background: string) => {
   document.body.style.backgroundColor = background;
 };
 const nextFrame = () => act(() => new Promise((resolve) => requestAnimationFrame(resolve)));
+
+beforeEach(() => useHue.setState({ hue: DEFAULT_HUE.id }));
 
 afterEach(() => {
   document.body.removeAttribute('style');

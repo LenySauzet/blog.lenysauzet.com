@@ -84,7 +84,8 @@ reintroduce it. `:root` is light, `.dark` overrides, both in `app/globals.css`.
 The theme is switched from the palette, with ⌘D. `<html
 suppressHydrationWarning>` plus next-themes' injected script avoids the flash. The
 browser chrome takes the body's computed background a frame after the theme or the accent
-changes, since the accent rotates `--base-hue`, which tints it. `ThemeColor` renders that
+changes, since the accent rotates `--base-hue`, which tints it, converted to hex (`hexOf`)
+as not every browser reads `oklch()` there. `ThemeColor` renders that
 meta itself: the viewport export's would be written back by Next on every navigation.
 `scroll-padding-bottom` keeps a focused element clear of the island at a phone's foot and
 of a post's fade.
