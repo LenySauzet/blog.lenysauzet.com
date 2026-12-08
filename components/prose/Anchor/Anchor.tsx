@@ -61,7 +61,7 @@ const ArrowWrapper = ({
         icon={ArrowLeft02Icon}
         size={22}
         strokeWidth={1.5}
-        className="self-center group-hover:translate-x-[-5px] transition-transform duration-400"
+        className="self-center group-hover:translate-x-[-5px] transition-transform duration-400 motion-reduce:transition-none"
       />
     )}
     {children}
@@ -70,7 +70,7 @@ const ArrowWrapper = ({
         icon={ArrowRight02Icon}
         size={22}
         strokeWidth={1.5}
-        className="self-center group-hover:translate-x-[5px] transition-transform duration-400"
+        className="self-center group-hover:translate-x-[5px] transition-transform duration-400 motion-reduce:transition-none"
       />
     )}
   </>

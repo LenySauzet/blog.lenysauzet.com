@@ -44,6 +44,10 @@ Sized for prose (`text-sm px-3 py-1 rounded-lg`) and carrying four tinted status
   `translate-y-px`, through a transition list naming `scale`, never `transition-all`.
 - `rounded-lg`, not `rounded-md`; `cursor-pointer`, and `cursor-not-allowed` when disabled.
 - Ghost sits on `text-subtle-foreground`; default and lg pad by `px-3` and `px-3.5`.
+- **Outline is the shell's button**, the portfolio's glass pill: `bg-card` under the
+  island's `glass-rim` and `--shadow-pill`, set per theme, the border kept only where
+  relative colour cannot draw the rim. The error page's Try again wears it; the bevelled
+  default stays the button a post writes with.
 
 **`components/ui/card.tsx` is intentionally customized** beyond the CLI output, like
 `badge.tsx`. Four edits: the edge is a `border` resolving from `--border` rather than

@@ -22,7 +22,9 @@ export function ErrorBody({ what, retry, className }: ErrorBodyProps) {
         <Anchor href="/" direction="left" discreet underline={false} favicon={false}>
           Home
         </Anchor>
-        <Button onClick={retry}>Try again</Button>
+        <Button variant="outline" size="lg" onClick={retry}>
+          Try again
+        </Button>
       </div>
     </StatusPage>
   );
