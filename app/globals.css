@@ -235,6 +235,7 @@
   /* An anchor lands clear of the island, which is pinned to the top from sm. */
   html {
     scroll-padding-top: 1.5rem;
+    scroll-padding-bottom: 6rem;
     @variant sm {
       scroll-padding-top: 6rem;
     }

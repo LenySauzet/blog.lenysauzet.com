@@ -1,5 +1,3 @@
-import type { Viewport } from 'next';
-
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { getRootMetadata } from '@/config/site';
 import { getPosts, summaryOf } from '@/lib/posts/post-utils';
@@ -9,17 +7,11 @@ import { CommandPalette } from './_components/CommandPalette';
 import { bodyClassName } from './_components/document';
 import { DynamicIsland, LinkPreviews } from './_components/DynamicIsland';
 import { StoredHue } from './_components/StoredHue';
+import { ThemeColor } from './_components/ThemeColor';
 import { ThemeProvider } from './_components/theme-provider';
 import './globals.css';
 
 export const metadata = getRootMetadata();
-
-export const viewport: Viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
-    { media: '(prefers-color-scheme: dark)', color: '#09090b' },
-  ],
-};
 
 const paintHue = `try{var p=${JSON.stringify(
   Object.fromEntries(HUES.map((hue) => [hue.id, propertiesOf(hue)]))
@@ -50,6 +42,7 @@ export default async function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
+          <ThemeColor />
           <TooltipProvider delayDuration={400}>
             <DynamicIsland />
             <LinkPreviews posts={known} />
