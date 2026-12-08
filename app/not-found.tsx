@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 
 import Anchor from '@/components/prose/Anchor/Anchor';
 
+import { PaletteShortcut } from './_components/PaletteShortcut';
 import { StatusPage } from './_components/StatusPage';
 
 export const metadata: Metadata = { title: 'Page not found' };
@@ -14,7 +15,7 @@ export default function NotFound() {
         <span className="pointer-coarse:hidden">
           with{' '}
           <kbd className="rounded-md border border-border px-1.5 py-0.5 font-mono text-xs text-foreground">
-            ⌘K
+            <PaletteShortcut />
           </kbd>
         </span>
         <span className="pointer-fine:hidden">from the island</span>.
