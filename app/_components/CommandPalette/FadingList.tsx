@@ -60,11 +60,12 @@ export function FadingList({ children }: { children: React.ReactNode }) {
       const refilled = new MutationObserver(draw);
       refilled.observe(node, { childList: true, subtree: true });
 
+      const panel = node.closest<HTMLElement>('[data-slot="dialog-content"]') ?? node;
       const fit = () => {
         const visible = visibleArea();
         const room = visible && roomBelow(node.getBoundingClientRect().top, visible);
-        if (room) node.style.setProperty('--list-room', `${room}px`);
-        else node.style.removeProperty('--list-room');
+        if (room) panel.style.setProperty('--list-room', `${room}px`);
+        else panel.style.removeProperty('--list-room');
       };
       const listening = new AbortController();
       window.visualViewport?.addEventListener('resize', fit, { signal: listening.signal });
@@ -73,6 +74,7 @@ export function FadingList({ children }: { children: React.ReactNode }) {
 
       return () => {
         listening.abort();
+        panel.style.removeProperty('--list-room');
         resized.disconnect();
         refilled.disconnect();
         list.current = null;
