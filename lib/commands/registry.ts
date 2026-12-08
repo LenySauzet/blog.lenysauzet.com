@@ -1,7 +1,7 @@
 import {
     ArrowRight02Icon,
-    BlueskyIcon,
     ArrowUp01Icon,
+    BlueskyIcon,
     Calendar01Icon,
     Coffee01Icon,
     ColorsIcon,

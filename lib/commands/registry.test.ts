@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { announce } from '@/app/_components/DynamicIsland';
+import siteConfig from '@/config/site';
 
 import { PAGES } from './pages';
 import { commands } from './registry';
@@ -90,7 +91,7 @@ describe('the Contact group', () => {
 
     byId('write-me').run!({} as CommandContext);
 
-    expect(location.href).toBe('mailto:contact@lenysauzet.com');
+    expect(location.href).toBe(`mailto:${siteConfig.email}`);
     expect(open).not.toHaveBeenCalled();
   });
 
@@ -99,6 +100,6 @@ describe('the Contact group', () => {
 
     await byId('copy-email').run!({} as CommandContext);
 
-    expect(announce).toHaveBeenCalledWith('contact@lenysauzet.com', expect.anything());
+    expect(announce).toHaveBeenCalledWith(siteConfig.email, expect.anything());
   });
 });
