@@ -9,13 +9,10 @@ import {
   CommandItem,
   CommandShortcut,
 } from '@/components/ui/command';
+import { keyLabel, modifierLabel, platformOf } from '@/lib/commands/keys';
 import { GROUPS, type Command } from '@/lib/commands/types';
 
 import { FadingList } from './FadingList';
-
-const KEY_SYMBOLS: Record<string, string> = { ArrowUp: '↑', ArrowDown: '↓' };
-
-const keyLabel = (key: string) => KEY_SYMBOLS[key] ?? key.toUpperCase();
 
 /** What cmdk matches and addresses a row by, not its rendered children. */
 export const commandValue = (command: Command) =>
@@ -34,6 +31,8 @@ export function CommandRegistry({
   onRun,
   onPointDisabled,
 }: CommandRegistryProps) {
+  const modifier = modifierLabel(platformOf(navigator.userAgent));
+
   const row = (command: Command) => {
     const value = commandValue(command);
 
@@ -49,7 +48,10 @@ export function CommandRegistry({
         {command.label}
         {command.hint && <CommandHint>{command.hint}</CommandHint>}
         {command.shortcut && (
-          <CommandShortcut>⌘{keyLabel(command.shortcut)}</CommandShortcut>
+          <CommandShortcut className="pointer-coarse:hidden">
+            {modifier}
+            {keyLabel(command.shortcut)}
+          </CommandShortcut>
         )}
       </CommandItem>
     );

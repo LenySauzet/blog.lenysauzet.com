@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import MiniSearch from 'minisearch';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { useCmdkStore } from '@/hooks/use-cmdk-store';
 import { useHue } from '@/hooks/use-hue';
@@ -37,6 +37,12 @@ index.add({
 vi.mock('@/lib/search/load-index', () => ({
   loadSearchIndex: () => Promise.resolve(index),
 }));
+
+const MAC = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)';
+const WINDOWS = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)';
+const onSystem = (userAgent: string) => vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(userAgent);
+
+beforeEach(() => onSystem(MAC));
 
 afterEach(() => {
   resetPageScroll();
@@ -83,6 +89,22 @@ describe('CommandPalette', () => {
     expect(await screen.findByRole('dialog', { name: 'Commands' })).toBeInTheDocument();
     expect(screen.getByRole('combobox')).toHaveAttribute('name', 'search');
     expect(screen.getByRole('combobox')).toHaveAttribute('data-1p-ignore');
+  });
+
+  it('answers Ctrl rather than ⌘ off Apple systems, and says so', async () => {
+    onSystem(WINDOWS);
+    const user = userEvent.setup();
+    render(<CommandPalette posts={posts} />);
+
+    await user.keyboard('{Meta>}k{/Meta}');
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+
+    await user.keyboard('{Control>}k{/Control}');
+    await screen.findByRole('dialog');
+    expect(screen.getByText('Ctrl+D')).toBeInTheDocument();
+
+    await user.keyboard('{Control>}k{/Control}');
+    expect(useCmdkStore.getState().isOpen).toBe(false);
   });
 
   it('marks a palette the keyboard is driving, until a touch', async () => {
