@@ -1,8 +1,12 @@
 import { describe, expect, it, vi } from 'vitest';
 
+import { announce } from '@/app/_components/DynamicIsland';
+
 import { PAGES } from './pages';
 import { commands } from './registry';
 import type { CommandContext } from './types';
+
+vi.mock('@/app/_components/DynamicIsland', () => ({ announce: vi.fn() }));
 
 describe('the accent command', () => {
   const accent = commands.find((command) => command.id === 'accent')!;
@@ -51,5 +55,17 @@ describe('the end of an article', () => {
 
   it('is not offered on a missing post, which has no room to scroll', () => {
     expect(recommended(at('/posts/does-not-exist'))).toHaveLength(0);
+  });
+});
+
+describe('Copy link', () => {
+  const copy = commands.find((command) => command.id === 'copy-link')!;
+
+  it('shows the link in the island when the clipboard refuses it', async () => {
+    Object.assign(navigator, { clipboard: { writeText: vi.fn().mockRejectedValue(new Error('denied')) } });
+
+    await copy.run!({} as CommandContext);
+
+    expect(announce).toHaveBeenCalledWith(window.location.href, expect.anything());
   });
 });

@@ -73,7 +73,7 @@ fresh one per scroll event re-renders both of them sixty times a second to say
 nothing changed, which measured 189ms of scripting over 300 frames against 79ms
 once it stopped.
 
-`components/ui/command.tsx` is customized beyond the CLI output seven times over: its
+`components/ui/command.tsx` is customized beyond the CLI output nine times over: its
 `CommandInput` is a bare box laid out inline rather than through `InputGroup`, no
 leading icon, with a `hint` slot at the end of its row; **rows rest on the body tier and
 the selected one steps up to `--foreground` on a faint wash**, never the accent, which
@@ -107,11 +107,13 @@ holds at the next frame: three quick presses otherwise ran a command twice. Ente
 or the ⌘K that reopens it mid-exit is swallowed too; and reopened so, it hands the box
 its focus again once rendered, `inert` having refused the first. **With no trigger,
 Radix has nothing to hand the focus back to**, so the dialog notes what held it on
-opening and returns it on closing; a keyboard reader otherwise started again from the
-top of the page. **The palette sits at `z-110`, over the lightbox's `z-100`**, so ⌘K
-over a zoomed image opens it in sight; how the two share Escape and Tab is in
-`content.md`. **The box is 16px below `sm`**, the size under which iOS zooms the page on
-focus, and 14px above. **`ui/dialog.tsx` is gone**, nothing using it once the dialog was
+opening and returns it on closing, without scrolling to it; a keyboard reader otherwise
+started again from the top of the page. **The palette sits at `z-110`, over the
+lightbox's `z-100`**, so ⌘K over a zoomed image opens it in sight; how the two share
+Escape and Tab is in `content.md`. **The box is 16px below `sm`**, the size under which
+iOS zooms the page on focus, and 14px above, and **named `search`**: password managers
+offer themselves on a text field despite `autocomplete="off"`, and cmdk forces
+`type="text"`. **`ui/dialog.tsx` is gone**, nothing using it once the dialog was
 built on Radix's primitives: `add command` brings it back as a dependency, so drop it
 again. Update it with `bunx shadcn@latest add command --diff` and re-apply, and note
 that overriding the selected colour from a caller's `className` does not work: the

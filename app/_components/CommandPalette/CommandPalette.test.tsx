@@ -74,6 +74,17 @@ describe('CommandPalette', () => {
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
   });
 
+  it('names itself, and keeps password managers off its search box', async () => {
+    const user = userEvent.setup();
+    render(<CommandPalette posts={posts} />);
+
+    await user.keyboard('{Meta>}k{/Meta}');
+
+    expect(await screen.findByRole('dialog', { name: 'Commands' })).toBeInTheDocument();
+    expect(screen.getByRole('combobox')).toHaveAttribute('name', 'search');
+    expect(screen.getByRole('combobox')).toHaveAttribute('data-1p-ignore');
+  });
+
   it('marks a palette the keyboard is driving, until a touch', async () => {
     const user = userEvent.setup();
     useCmdkStore.setState({ isOpen: true });

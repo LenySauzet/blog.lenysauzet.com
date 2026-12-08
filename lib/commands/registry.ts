@@ -103,8 +103,12 @@ export const commands: Command[] = [
         when: onAPost,
         recommend: underway,
         run: async () => {
-            await navigator.clipboard.writeText(window.location.href)
-            announce('Link copied', CopyLinkIcon)
+            try {
+                await navigator.clipboard.writeText(window.location.href)
+                announce('Link copied', CopyLinkIcon)
+            } catch {
+                announce(window.location.href, CopyLinkIcon)
+            }
         },
     },
     {

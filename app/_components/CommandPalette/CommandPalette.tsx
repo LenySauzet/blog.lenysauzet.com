@@ -191,6 +191,8 @@ export function CommandPalette({ posts }: { posts: PostSummary[] }) {
 
   return (
     <CommandDialog
+      title="Commands"
+      description="Search the posts, move around the blog, change the theme or the accent, and find my links."
       open={isOpen}
       onOpenChange={(next) => (next ? open() : close())}
       onExitComplete={runPicked}

@@ -40,8 +40,8 @@ function Command({
 }
 
 function CommandDialog({
-  title = "Command Palette",
-  description = "Search for a command to run...",
+  title,
+  description,
   open,
   onOpenChange,
   onExitComplete,
@@ -51,8 +51,8 @@ function CommandDialog({
   open: boolean
   onOpenChange: (open: boolean) => void
   onExitComplete?: () => void
-  title?: string
-  description?: string
+  title: string
+  description: string
   children: React.ReactNode
   className?: string
 }) {
@@ -88,7 +88,7 @@ function CommandDialog({
                 if (!returnTo.current?.isConnected) return
                 // focus() fires focus synchronously, so whoever receives it can tell.
                 useCmdkStore.setState({ returningFocus: true })
-                returnTo.current.focus()
+                returnTo.current.focus({ preventScroll: true })
                 useCmdkStore.setState({ returningFocus: false })
               }}
             >
@@ -139,6 +139,10 @@ function CommandInput({
       <div className="flex h-[55px] items-center gap-3 border-b-[1.5px] border-foreground/10 px-[18px]">
         <CommandPrimitive.Input
           data-slot="command-input"
+          name="search"
+          enterKeyHint="go"
+          data-1p-ignore
+          data-lpignore="true"
           className={cn(
             "w-full bg-transparent text-base outline-hidden placeholder:text-subtle-foreground sm:text-sm disabled:cursor-not-allowed disabled:opacity-50",
             className
