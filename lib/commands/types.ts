@@ -4,7 +4,7 @@ import type { AppRouterInstance } from 'next/dist/shared/lib/app-router-context.
 import type { Page } from './pages'
 
 /** Rendered in this order. */
-export const GROUPS = ['Navigation', 'Tools', 'Links'] as const
+export const GROUPS = ['Navigation', 'Tools', 'Contact', 'Links'] as const
 
 export type Group = (typeof GROUPS)[number]
 

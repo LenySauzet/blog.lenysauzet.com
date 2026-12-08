@@ -10,9 +10,11 @@ const membershipUrl = `${supportUrl}/membership`
 
 const calHandle = 'lenysauzet'
 
+const email = 'contact@lenysauzet.com'
+
 const social = {
   work: authorUrl,
-  contact: 'mailto:contact@lenysauzet.com',
+  contact: `mailto:${email}`,
   github: 'https://github.com/LenySauzet',
   x: 'https://x.com/LenySauzet',
   linkedin: 'https://www.linkedin.com/in/lenysauzet/',
@@ -130,6 +132,7 @@ const siteConfig = {
   membershipUrl,
   resumeUrl,
   social,
+  email,
   calHandle,
   title,
   description,
