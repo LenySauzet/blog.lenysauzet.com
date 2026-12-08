@@ -10,6 +10,8 @@ const membershipUrl = `${supportUrl}/membership`
 
 const calHandle = 'lenysauzet'
 
+const repository = 'https://github.com/LenySauzet/blog.lenysauzet.com'
+
 const email = 'contact@lenysauzet.com'
 
 const social = {
@@ -45,6 +47,8 @@ const descriptionShort =
 const author = {
   name: 'Lény Sauzet',
   url: authorUrl,
+  country: 'France',
+  timeZone: 'Europe/Paris',
 }
 
 const twitter = {
@@ -133,6 +137,7 @@ const siteConfig = {
   resumeUrl,
   social,
   email,
+  repository,
   calHandle,
   title,
   description,

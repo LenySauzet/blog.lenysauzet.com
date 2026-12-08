@@ -1,3 +1,4 @@
+import { SiteFooter, siteReadings } from '@/components/shared/SiteFooter';
 import { getPosts } from '@/lib/posts/post-utils';
 
 import { IndexSection } from './_components/Home/IndexSection';
@@ -9,12 +10,15 @@ export default async function Page() {
   return (
     <div className="grid min-h-dvh grid-cols-1 lg:grid-cols-2">
       <IndexSection />
-      <PostsList
-        posts={posts.map(({ slug, metadata }) => ({
-          slug,
-          metadata: { title: metadata.title, date: metadata.date },
-        }))}
-      />
+      <div className="flex flex-col">
+        <PostsList
+          posts={posts.map(({ slug, metadata }) => ({
+            slug,
+            metadata: { title: metadata.title, date: metadata.date },
+          }))}
+        />
+        <SiteFooter readings={siteReadings()} className="px-8 pb-40 lg:border-l lg:px-10" />
+      </div>
     </div>
   );
 }
