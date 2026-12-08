@@ -113,8 +113,9 @@ hardcode `dark` anywhere. The traps behind each of those are in
   file when small.
 - **`lib/` is logic, by domain**: `posts/`, `media/`, `geometry/`, `shader/`, `theme/`,
   `services/`, `commands/`, `search/`, `link-preview/`; what every domain uses (`utils`,
-  `url-utils`, `springs`, `page-scroll`, `fade`) sits at its root. `test/` holds shared
-  test helpers (`figure.ts`, `scroll.ts`, `stubs/`). Tests sit beside their file.
+  `url-utils`, `springs`, `page-scroll`, `fade`, `visual-viewport`) sits at its root.
+  `test/` holds shared test helpers (`figure.ts`, `scroll.ts`, `stubs/`). Tests sit
+  beside their file.
 - **Every component accepts and forwards `className`.** Import order follows
   `.cursor/rules/typescript.mdc`.
 - **Imports** use the `@/` alias.
@@ -144,6 +145,7 @@ hardcode `dark` anywhere. The traps behind each of those are in
 | `config/site.ts` | Site metadata, SEO, CDN origin, `getRootMetadata()` |
 | `config/code-theme.ts` | The Shiki theme, emitting token variables rather than colours |
 | `lib/page-scroll.ts` | The page's travel and the article's headings: the window scrolls, never a column |
+| `lib/visual-viewport.ts` | What the screen shows of the page, which a phone's keyboard and a pinch zoom change |
 | `lib/utils.ts` | `cn()` |
 
 ## Testing

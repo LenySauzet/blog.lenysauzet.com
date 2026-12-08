@@ -213,6 +213,7 @@ export function CommandPalette({ posts }: { posts: PostSummary[] }) {
           onValueChange={setQuery}
           placeholder={page ? PAGES[page].placeholder : 'Type a command...'}
           hint={<BackHint shown={page !== null && query === ''} onBack={toRoot} />}
+          className="touch-none"
         />
 
         <motion.div

@@ -3,6 +3,8 @@
 import { useCallback, useRef } from 'react';
 
 import { CommandList } from '@/components/ui/command';
+import { roomBelow } from '@/lib/commands/room';
+import { visibleArea } from '@/lib/visual-viewport';
 
 const FADE = 80;
 
@@ -58,7 +60,19 @@ export function FadingList({ children }: { children: React.ReactNode }) {
       const refilled = new MutationObserver(draw);
       refilled.observe(node, { childList: true, subtree: true });
 
+      const fit = () => {
+        const visible = visibleArea();
+        const room = visible && roomBelow(node.getBoundingClientRect().top, visible);
+        if (room) node.style.setProperty('--list-room', `${room}px`);
+        else node.style.removeProperty('--list-room');
+      };
+      const listening = new AbortController();
+      window.visualViewport?.addEventListener('resize', fit, { signal: listening.signal });
+      window.visualViewport?.addEventListener('scroll', fit, { signal: listening.signal });
+      fit();
+
       return () => {
+        listening.abort();
         resized.disconnect();
         refilled.disconnect();
         list.current = null;
@@ -70,7 +84,12 @@ export function FadingList({ children }: { children: React.ReactNode }) {
   return (
     <div ref={watchFrame} className="relative">
       {/* Masked, not covered: anything opaque would fill in the glass. */}
-      <CommandList onScroll={draw}>{children}</CommandList>
+      <CommandList
+        onScroll={draw}
+        className="max-h-[min(460px,50vh,var(--list-room,460px))] overscroll-contain"
+      >
+        {children}
+      </CommandList>
 
       {/* Siblings, or the list's own mask would erase them. */}
       {(['top', 'bottom'] as const).map((edge, index) => (
