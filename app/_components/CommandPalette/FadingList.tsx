@@ -101,7 +101,7 @@ export function FadingList({ children }: { children: React.ReactNode }) {
             blurs.current[index] = node;
           }}
           aria-hidden
-          className={`pointer-events-none absolute inset-x-(--rim-width) h-20 opacity-0 ${edge === 'top' ? 'top-0' : 'bottom-(--rim-width)'}`}
+          className={`pointer-events-none absolute inset-x-(--rim-width) h-20 opacity-0 ${edge === 'top' ? 'top-0' : 'bottom-(--rim-width) rounded-b-[calc(var(--radius-xl)-var(--rim-width))]'}`}
           style={{
             backdropFilter: 'blur(4px)',
             WebkitBackdropFilter: 'blur(4px)',

@@ -260,7 +260,7 @@ lit from above as `callout-surface` is. **It is the same in both themes**, on
 on the picture rather than the page, and themed it put dark ink on dark photographs and
 lit its rim in black. Light ink on a very bright photograph stays faint; 3:1 there would
 take a fill near 80%, which is no longer glass. The Dynamic Island and the command
-palette keep the panel glass but trade their hairline for `glass-rim`, inked in
+palette keep their own panel glass but trade its hairline for `glass-rim`, inked in
 `--foreground` through `--rim-ink` and lit at `--rim-highlight: 0.16`, under half a
 control's peak: a quiet edge, not a spotlight. Where relative colour is missing the rim
 cannot be drawn, so the hairline stays. The ring is `--rim-width` thick, and what lines
