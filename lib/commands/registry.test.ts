@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { announce } from '@/app/_components/DynamicIsland';
 
@@ -67,5 +67,38 @@ describe('Copy link', () => {
     await copy.run!({} as CommandContext);
 
     expect(announce).toHaveBeenCalledWith(window.location.href, expect.anything());
+  });
+});
+
+describe('the Contact group', () => {
+  const byId = (id: string) => commands.find((command) => command.id === id)!;
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it('gathers the ways to reach me', () => {
+    const contact = commands.filter((command) => command.group === 'Contact').map(({ id }) => id);
+
+    expect(contact).toEqual(['book-a-call', 'write-me', 'copy-email', 'resume']);
+  });
+
+  it('opens the mail client in place, leaving no blank tab behind', () => {
+    const open = vi.spyOn(window, 'open');
+    const location = { href: '' };
+    vi.stubGlobal('location', location);
+
+    byId('write-me').run!({} as CommandContext);
+
+    expect(location.href).toBe('mailto:contact@lenysauzet.com');
+    expect(open).not.toHaveBeenCalled();
+  });
+
+  it('shows the address in the island when the clipboard refuses it', async () => {
+    Object.assign(navigator, { clipboard: { writeText: vi.fn().mockRejectedValue(new Error('denied')) } });
+
+    await byId('copy-email').run!({} as CommandContext);
+
+    expect(announce).toHaveBeenCalledWith('contact@lenysauzet.com', expect.anything());
   });
 });

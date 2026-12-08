@@ -5,6 +5,7 @@ import {
     Calendar01Icon,
     Coffee01Icon,
     ColorsIcon,
+    Copy01Icon,
     CopyLinkIcon,
     Download01Icon,
     ExternalLinkIcon,
@@ -27,7 +28,7 @@ import { withThemeTransition } from '@/lib/theme/theme-transition'
 
 import type { Command, CommandContext } from './types'
 
-const { social } = siteConfig
+const { social, email } = siteConfig
 
 const openExternally = (url: string) => () => {
     window.open(url, '_blank', 'noopener,noreferrer')
@@ -76,16 +77,6 @@ export const commands: Command[] = [
             ),
     },
     {
-        id: 'book-a-call',
-        label: 'Book a call',
-        icon: Calendar01Icon,
-        group: 'Tools',
-        keywords: ['meeting', 'calendar', 'schedule', 'talk', 'cal.com'],
-        run: ({ resolvedTheme }) => {
-            void openBooking(resolvedTheme)
-        },
-    },
-    {
         id: 'accent',
         label: 'Change the accent',
         icon: ColorsIcon,
@@ -122,21 +113,6 @@ export const commands: Command[] = [
         recommend: underway,
         run: () =>
             window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' }),
-    },
-    {
-        id: 'resume',
-        label: 'Download resume',
-        icon: Download01Icon,
-        group: 'Tools',
-        keywords: ['cv', 'hire', 'pdf'],
-        shortcut: 's',
-        run: () => {
-            const link = document.createElement('a')
-            link.href = RESUME_ROUTE
-            link.download = ''
-            link.click()
-            announce('Downloading my resume', Download01Icon)
-        },
     },
     {
         id: 'home',
@@ -185,6 +161,57 @@ export const commands: Command[] = [
         run: ({ router }) => router.push('/rss'),
     },
     {
+        id: 'book-a-call',
+        label: 'Book a call',
+        icon: Calendar01Icon,
+        group: 'Contact',
+        keywords: ['meeting', 'calendar', 'schedule', 'talk', 'cal.com'],
+        run: ({ resolvedTheme }) => {
+            void openBooking(resolvedTheme)
+        },
+    },
+    {
+        id: 'write-me',
+        label: 'Write me',
+        icon: Mail01Icon,
+        group: 'Contact',
+        keywords: ['email', 'mail', 'contact', 'hire'],
+        hint: email,
+        run: () => {
+            window.location.href = social.contact
+        },
+    },
+    {
+        id: 'copy-email',
+        label: 'Copy email',
+        icon: Copy01Icon,
+        group: 'Contact',
+        keywords: ['email', 'mail', 'address', 'contact'],
+        run: async () => {
+            try {
+                await navigator.clipboard.writeText(email)
+                announce('Email copied', Copy01Icon)
+            } catch {
+                announce(email, Copy01Icon)
+            }
+        },
+    },
+    {
+        id: 'resume',
+        label: 'Download resume',
+        icon: Download01Icon,
+        group: 'Contact',
+        keywords: ['cv', 'hire', 'pdf'],
+        shortcut: 's',
+        run: () => {
+            const link = document.createElement('a')
+            link.href = RESUME_ROUTE
+            link.download = ''
+            link.click()
+            announce('Downloading my resume', Download01Icon)
+        },
+    },
+    {
         id: 'work',
         label: 'Work',
         icon: ExternalLinkIcon,
@@ -192,15 +219,6 @@ export const commands: Command[] = [
         keywords: ['portfolio', 'site'],
         hint: 'lenysauzet.com',
         run: openExternally(social.work),
-    },
-    {
-        id: 'contact',
-        label: 'Contact',
-        icon: Mail01Icon,
-        group: 'Links',
-        keywords: ['email', 'mail', 'hire'],
-        hint: 'contact@lenysauzet.com',
-        run: openExternally(social.contact),
     },
     {
         id: 'github',

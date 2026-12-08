@@ -16,7 +16,9 @@ paths:
 and `app/_components/CommandPalette` only renders it and hands each `run` the page's router
 and theme. Adding a command is one entry; nothing about the surface changes. `run`
 takes a context rather than reaching for hooks itself, which is what keeps the registry
-a plain module a test can read.
+a plain module a test can read. Groups render in `GROUPS` order: Navigation, Tools,
+Contact, Links. **Write me sets `location` to the `mailto:`** rather than opening a tab,
+which some browsers leave blank once the mail client takes over.
 
 A command either acts on the site or **opens a page of the palette**, never both;
 the `Command` union keeps the pair from being written together. `search` and `accent`
