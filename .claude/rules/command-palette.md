@@ -120,6 +120,12 @@ that overriding the selected colour from a caller's `className` does not work: t
 primitive's sits under `any-pointer-fine` and `in-data-keyed`, which `cn()` keeps beside
 a plain `data-selected:` one, and wins wherever those apply.
 
+**Shortcuts are read by `lib/commands/keys.ts`**: ⌘ on Apple systems and Ctrl
+elsewhere, never both, a held key, Alt, Shift and a composition ignored, a letter read
+from `code` when the layout's `key` is not Latin. The rows label them with that
+modifier and hide them under a coarse pointer. ⌘D, ⌘S and ⌘L take over the browser's
+own on purpose.
+
 **A page of the palette is an entry in `lib/commands/pages.ts`**, holding its prompt and
 whether it ranks its own rows. `Page` is the map's keys, so a page that is not described
 there cannot be opened, and a new one is a line plus a branch rather than a condition

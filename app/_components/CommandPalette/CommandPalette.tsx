@@ -9,6 +9,7 @@ import { Command, CommandDialog, CommandInput } from '@/components/ui/command';
 import { useCmdkStore } from '@/hooks/use-cmdk-store';
 import { useHue } from '@/hooks/use-hue';
 import { useScrollTracking } from '@/hooks/use-scroll-tracking';
+import { chordKey, platformOf, TOGGLE_KEY } from '@/lib/commands/keys';
 import { PAGES } from '@/lib/commands/pages';
 import { partitionByRecommendation } from '@/lib/commands/recommend';
 import { commands } from '@/lib/commands/registry';
@@ -165,10 +166,12 @@ export function CommandPalette({ posts }: { posts: PostSummary[] }) {
   );
 
   useEffect(() => {
+    const platform = platformOf(navigator.userAgent);
     const onKeyDown = (event: KeyboardEvent) => {
-      if (!event.metaKey && !event.ctrlKey) return;
+      const key = chordKey(event, platform);
+      if (!key) return;
 
-      if (event.key === 'k') {
+      if (key === TOGGLE_KEY) {
         event.preventDefault();
         if (useCmdkStore.getState().isOpen) close();
         else open();
@@ -176,8 +179,7 @@ export function CommandPalette({ posts }: { posts: PostSummary[] }) {
       }
 
       const wanted = available.find(
-        (command) =>
-          command.shortcut && !command.disabled && command.shortcut === event.key
+        (command) => command.shortcut === key && !command.disabled
       );
       if (!wanted) return;
 
