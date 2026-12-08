@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import { AnnouncePost } from '@/app/_components/DynamicIsland';
 import Anchor from '@/components/prose/Anchor/Anchor';
 import { ScrambledText } from '@/components/shared/ScrambledText';
+import { postReadings, SiteFooter } from '@/components/shared/SiteFooter';
 import siteConfig from '@/config/site';
 import { postDate } from '@/lib/posts/post-date';
 import { getPosts } from '@/lib/posts/post-utils';
@@ -108,6 +109,10 @@ export default async function Page({
         </div>
 
         <PostFooter />
+        <SiteFooter
+          readings={postReadings({ slug, date: metadata.date, updated: metadata.updated, minutes })}
+          className="mx-auto mt-12 w-full max-w-3xl pb-24"
+        />
       </article>
     );
   } catch {
