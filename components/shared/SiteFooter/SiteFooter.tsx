@@ -13,7 +13,7 @@ export interface Reading {
 const LABEL = 'text-sm font-medium text-muted-foreground';
 
 export const FOOTER_LINK =
-  'w-fit rounded-sm text-sm text-subtle-foreground transition-colors duration-200 hover:text-foreground motion-reduce:transition-none';
+  'w-fit rounded-sm text-sm text-subtle-foreground transition-colors duration-200 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background motion-reduce:transition-none';
 
 const { social } = siteConfig;
 
@@ -30,7 +30,7 @@ function LinkList({ children }: { children: ReactNode }) {
 
 export function SiteFooter({ readings, className }: { readings: Reading[]; className?: string }) {
   return (
-    <footer className={cn('flex flex-col gap-8 pt-8', className)}>
+    <footer className={cn('flex flex-col gap-8 overflow-x-clip pt-8', className)}>
       <section aria-labelledby="metadata-heading" className="flex flex-col gap-4">
         <h2 id="metadata-heading" className={LABEL}>
           Metadata
@@ -47,8 +47,10 @@ export function SiteFooter({ readings, className }: { readings: Reading[]; class
         </SelectionFrame>
       </section>
 
-      <nav aria-label="Links" className="grid grid-cols-2 gap-x-8 gap-y-4 sm:grid-cols-3">
-        <p className={cn(LABEL, 'col-span-2 sm:col-span-1')}>Links</p>
+      <nav aria-labelledby="links-heading" className="grid grid-cols-2 gap-x-8 gap-y-4 sm:grid-cols-3">
+        <h2 id="links-heading" className={cn(LABEL, 'col-span-2 sm:col-span-1')}>
+          Links
+        </h2>
         <LinkList>
           <li>
             <a href={social.work} className={FOOTER_LINK}>

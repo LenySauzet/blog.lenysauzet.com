@@ -14,6 +14,12 @@ const MONO_LINK = cn(FOOTER_LINK, 'font-mono');
 
 const dayOf = (date: string) => format(postDate(date), 'MMM d, yyyy');
 
+const month = new Intl.DateTimeFormat('en-GB', {
+  month: 'short',
+  year: 'numeric',
+  timeZone: siteConfig.author.timeZone,
+});
+
 export function siteReadings(): Reading[] {
   const { commit, builtAt } = buildInfo;
 
@@ -21,7 +27,7 @@ export function siteReadings(): Reading[] {
     {
       label: 'Commit',
       value: commit ? (
-        <a href={commit.url} className={MONO_LINK}>
+        <a href={commit.url} target="_blank" rel="noopener noreferrer" className={MONO_LINK}>
           {commit.short}
         </a>
       ) : (
@@ -31,7 +37,7 @@ export function siteReadings(): Reading[] {
     { label: 'Browser', value: <Browser /> },
     { label: `Time in ${siteConfig.author.country}`, value: <Clock /> },
     { label: 'Dimensions', value: <Dimensions /> },
-    { label: 'Last updated', value: format(builtAt, 'MMM yyyy') },
+    { label: 'Last updated', value: month.format(builtAt) },
     {
       label: 'Source',
       value: (
