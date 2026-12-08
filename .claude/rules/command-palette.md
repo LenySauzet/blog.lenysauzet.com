@@ -120,6 +120,14 @@ that overriding the selected colour from a caller's `className` does not work: t
 primitive's sits under `any-pointer-fine` and `in-data-keyed`, which `cn()` keeps beside
 a plain `data-selected:` one, and wins wherever those apply.
 
+**On a phone, nothing behind the palette moves**: the overlay, the panel and the search
+box are `touch-pinch-zoom`, which stops a pan and keeps a pinch for a reader who needs
+to zoom; the list, a scroll container deciding its own touches, is `overscroll-contain`.
+The palette stops above the keyboard, which iOS lays over the page without resizing it:
+`FadingList` reads the visual viewport (`lib/commands/room.ts`) into `--list-room` on the
+panel, which caps the list and lowers the height box's five-row floor to match, so
+neither the rows nor the glass run under the keys.
+
 **Shortcuts are read by `lib/commands/keys.ts`**: ⌘ on Apple systems and Ctrl
 elsewhere, never both, a held key, Alt, Shift, a composition and a key already handled
 ignored, a letter read from `code` when the layout's `key` is not Latin. The toggle is

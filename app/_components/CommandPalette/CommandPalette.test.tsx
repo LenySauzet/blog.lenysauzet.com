@@ -45,6 +45,7 @@ const onSystem = (userAgent: string) => vi.spyOn(navigator, 'userAgent', 'get').
 beforeEach(() => onSystem(MAC));
 
 afterEach(() => {
+  vi.unstubAllGlobals();
   resetPageScroll();
   useCmdkStore.setState({ isOpen: false });
   pathname = '/';
@@ -105,6 +106,29 @@ describe('CommandPalette', () => {
 
     await user.keyboard('{Control>}k{/Control}');
     expect(useCmdkStore.getState().isOpen).toBe(false);
+  });
+
+  it('keeps a drag on it from scrolling the page behind, and a pinch zooming', async () => {
+    useCmdkStore.setState({ isOpen: true });
+    render(<CommandPalette posts={posts} />);
+
+    const dialog = await screen.findByRole('dialog');
+
+    expect(dialog).toHaveClass('touch-pinch-zoom');
+    expect(document.querySelector('[data-slot="dialog-overlay"]')).toHaveClass('touch-pinch-zoom');
+    expect(screen.getByRole('combobox')).toHaveClass('touch-pinch-zoom');
+    expect(screen.getByRole('listbox')).toHaveClass('overscroll-contain');
+  });
+
+  it('stops its list, and the panel with it, above a phone keyboard', async () => {
+    const viewport = Object.assign(new EventTarget(), { offsetTop: 0, height: 380, scale: 1 });
+    vi.stubGlobal('visualViewport', viewport);
+    useCmdkStore.setState({ isOpen: true });
+    render(<CommandPalette posts={posts} />);
+
+    await screen.findByRole('dialog');
+
+    expect(screen.getByRole('dialog').style.getPropertyValue('--list-room')).toBe('364px');
   });
 
   it('marks a palette the keyboard is driving, until a touch', async () => {

@@ -213,13 +213,14 @@ export function CommandPalette({ posts }: { posts: PostSummary[] }) {
           onValueChange={setQuery}
           placeholder={page ? PAGES[page].placeholder : 'Type a command...'}
           hint={<BackHint shown={page !== null && query === ''} onBack={toRoot} />}
+          className="touch-pinch-zoom"
         />
 
         <motion.div
           animate={{ height }}
           initial={false}
           transition={still || !travelling ? AT_ONCE : SWAP}
-          className="min-h-[14.75rem] overflow-hidden"
+          className="min-h-[min(14.75rem,var(--list-room,14.75rem))] overflow-hidden"
         >
           <AnimatePresence mode="wait" initial={false} custom={towards}>
             <motion.div
