@@ -1,5 +1,3 @@
-import type { Viewport } from 'next';
-
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { getRootMetadata } from '@/config/site';
 import { getPosts, summaryOf } from '@/lib/posts/post-utils';
@@ -14,8 +12,6 @@ import { ThemeProvider } from './_components/theme-provider';
 import './globals.css';
 
 export const metadata = getRootMetadata();
-
-export const viewport: Viewport = { themeColor: '#080b0f' };
 
 const paintHue = `try{var p=${JSON.stringify(
   Object.fromEntries(HUES.map((hue) => [hue.id, propertiesOf(hue)]))

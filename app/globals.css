@@ -232,7 +232,7 @@
   * {
     @apply border-border outline-ring/50;
   }
-  /* An anchor lands clear of the island, pinned to the top from sm; a focus clear of the foot's island and fade. */
+  /* An anchor lands clear of the island, which is pinned to the top from sm. */
   html {
     scroll-padding-top: 1.5rem;
     scroll-padding-bottom: 6rem;
