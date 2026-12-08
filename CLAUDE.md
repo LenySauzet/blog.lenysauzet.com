@@ -189,7 +189,7 @@ any other agent reads the one covering the files it touches.
 | `app/posts/[slug]/_components/ReadingRail`, `ScrollFade`, `lib/page-scroll.ts` | `.claude/rules/reading-rail.md` |
 | `lib/theme/hues.ts`, the accent presets | `.claude/rules/accent.md` |
 | `app/_components/CommandPalette`, `lib/commands`, `lib/search` | `.claude/rules/command-palette.md` |
-| `lib/services/booking.ts`, `lib/services/supporters.ts`, `SupportCallout` | `.claude/rules/third-parties.md` |
+| `lib/services/`, `app/api/supporters`, `app/api/views`, `SupportCallout` | `.claude/rules/third-parties.md` |
 | Any `*.test.*`, `vitest-setup.ts`, `test/` | `.claude/rules/testing.md` |
 | `*.ts`, `*.tsx`, `*.css`: TS and React conventions, token tables, test patterns (every agent reads these; Cursor loads them itself) | `.cursor/rules/{typescript,react,tokens,testing}.mdc` |
 

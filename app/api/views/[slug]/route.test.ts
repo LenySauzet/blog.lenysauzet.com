@@ -1,19 +1,22 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-let store: (slug: string) => Promise<number>;
+let store: ((slug: string) => Promise<number>) | undefined;
 const counted: string[] = [];
 
 vi.mock('@/lib/services/views', () => ({
-  viewCounterOf: () => (slug: string) => {
-    counted.push(slug);
-    return store(slug);
-  },
+  viewCounterOf: () =>
+    store &&
+    ((slug: string) => {
+      counted.push(slug);
+      return store!(slug);
+    }),
 }));
 
-const { POST } = await import('./route');
-
-const post = (slug: string) =>
-  POST(new Request(`http://blog/api/views/${slug}`, { method: 'POST' }), { params: Promise.resolve({ slug }) });
+const post = async (slug: string) => {
+  vi.resetModules();
+  const { POST } = await import('./route');
+  return POST(new Request(`http://blog/api/views/${slug}`, { method: 'POST' }), { params: Promise.resolve({ slug }) });
+};
 
 beforeEach(() => {
   counted.length = 0;
@@ -45,6 +48,14 @@ describe('POST /api/views/[slug]', () => {
     const response = await post('design-system');
 
     expect(response.status).toBe(503);
+    expect(await response.json()).toEqual({ views: null });
+  });
+
+  it('answers no total, and no error, where no store is configured', async () => {
+    store = undefined;
+    const response = await post('design-system');
+
+    expect(response.status).toBe(200);
     expect(await response.json()).toEqual({ views: null });
   });
 });

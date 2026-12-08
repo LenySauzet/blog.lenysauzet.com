@@ -6,10 +6,11 @@ paths:
   - "components/prose/SupportCallout/**"
   - "lib/services/views.ts"
   - "app/api/views/**"
+  - "lib/posts/post-exists.ts"
   - "components/shared/SiteFooter/ViewCount.tsx"
 ---
 
-# Third parties: cal.com and Buy Me a Coffee
+# Third parties: cal.com, Buy Me a Coffee and Upstash
 
 **Booking is one row in `Tools` and nothing else.** `lib/services/booking.ts` is the whole of
 it: the command's `run` hands it the theme the palette already carries, and cal.com's
@@ -87,5 +88,5 @@ locally and in tests there is no counter and the footer reads `-`.
   `outputFileTracingIncludes` ships `content/*.mdx` with the function.
 - **The count is asked from the browser**, after load, as the pages are static: a bot
   that does not run the page and a prefetched link count nothing.
-- **A rejected `vi.fn()` fails its test even when the code catches it**, so the route's
-  test stands the store in with a plain function.
+- **The store is asked once, for two seconds.** The SDK retries five times by default,
+  and an `INCR` retried after a reply that was lost counts the view twice.

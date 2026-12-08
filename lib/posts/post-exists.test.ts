@@ -14,5 +14,8 @@ describe('postExists', () => {
   it('never leaves the content directory', async () => {
     expect(await postExists('../package')).toBe(false);
     expect(await postExists('Design-System')).toBe(false);
+    expect(await postExists('..%2Fpackage')).toBe(false);
+    expect(await postExists('design-system.mdx')).toBe(false);
+    expect(await postExists('')).toBe(false);
   });
 });

@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { ViewCount } from './ViewCount';
@@ -20,11 +20,15 @@ describe('ViewCount', () => {
   });
 
   it('keeps the dash when the counter cannot answer', async () => {
-    const fetch = answering(503, null);
+    const fetch = answering(503, 5);
     vi.stubGlobal('fetch', fetch);
     render(<ViewCount slug="shaders" />);
 
     await vi.waitFor(() => expect(fetch).toHaveBeenCalled());
+    await act(async () => {
+      await fetch.mock.results[0]?.value;
+    });
     expect(screen.getByText('-')).toBeInTheDocument();
+    expect(screen.queryByText('5')).not.toBeInTheDocument();
   });
 });
