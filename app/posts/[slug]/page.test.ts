@@ -10,7 +10,7 @@ vi.mock('@/content/sketch.mdx', () => ({
   metadata: { title: 'A Sketch', description: 'Not yet.', date: '2026-10-29', draft: true },
 }));
 
-const metadataOf = (slug: string) => generateMetadata({ params: Promise.resolve({ slug }) });
+const metadataOf = (slug: string) => generateMetadata({ params: Promise.resolve({ slug }), searchParams: Promise.resolve({}) });
 
 describe('generateMetadata', () => {
   it('leaves the site name to the root template, which adds it to the page title', async () => {

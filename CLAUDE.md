@@ -13,7 +13,7 @@ portless             # The same, at https://blog.lenysauzet.localhost
 bun run build        # Production build
 bun start            # Serve the production build
 bun lint             # ESLint (eslint-config-next)
-bun run type-check   # tsc --noEmit
+bun run type-check   # Route types (next typegen), then tsc --noEmit
 bun run test         # Vitest, single run
 bun run test:watch
 bun run tweet-videos # Copy the videos of embedded posts on X to the CDN

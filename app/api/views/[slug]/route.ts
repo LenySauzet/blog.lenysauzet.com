@@ -8,7 +8,7 @@ const NO_STORE = { 'Cache-Control': 'no-store' };
 const answer = (views: ViewsResponse['views'], status = 200) =>
   Response.json({ views } satisfies ViewsResponse, { status, headers: NO_STORE });
 
-export async function POST(_request: Request, { params }: { params: Promise<{ slug: string }> }) {
+export async function POST(_request: Request, { params }: RouteContext<'/api/views/[slug]'>) {
   const { slug } = await params;
   if (!(await postExists(slug))) return answer(null, 404);
   if (!countView) return answer(null);
