@@ -11,10 +11,7 @@ export async function generateStaticParams() {
   return posts.map((post) => ({ slug: post.slug }));
 }
 
-export async function GET(
-  _request: Request,
-  { params }: { params: Promise<{ slug: string }> }
-) {
+export async function GET(_request: Request, { params }: RouteContext<'/posts/[slug]/index.md'>) {
   const { slug } = await params;
   const posts = await getPosts({ includeDrafts: true });
   const post = posts.find((candidate) => candidate.slug === slug);
