@@ -16,7 +16,7 @@ export async function GET() {
     'Cache-Control': 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400',
   });
   const length = upstream.headers.get('Content-Length');
-  if (length) headers.set('Content-Length', length);
+  if (length && !upstream.headers.has('Content-Encoding')) headers.set('Content-Length', length);
 
   return new Response(upstream.body, { headers });
 }

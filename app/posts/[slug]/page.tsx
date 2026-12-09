@@ -18,11 +18,7 @@ import { UpdatedBadge } from './_components/UpdatedBadge';
 
 const { url, authorName, siteName, twitter } = siteConfig;
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<'/posts/[slug]'>): Promise<Metadata> {
   const { slug } = await params;
 
   try {
@@ -62,11 +58,7 @@ export async function generateMetadata({
   }
 }
 
-export default async function Page({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export default async function Page({ params }: PageProps<'/posts/[slug]'>) {
   const { slug } = await params;
   try {
     const { default: Post, metadata } = await import(`@/content/${slug}.mdx`);
