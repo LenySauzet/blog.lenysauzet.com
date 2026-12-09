@@ -1,7 +1,6 @@
 import { render, screen, within } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 
-import { Browser } from './LiveReadings';
 import { SiteFooter } from './SiteFooter';
 
 describe('SiteFooter', () => {
@@ -22,16 +21,5 @@ describe('SiteFooter', () => {
     expect(links.getByRole('link', { name: 'Email' }).getAttribute('href')).toMatch(/^mailto:/);
     expect(links.getByRole('link', { name: 'RSS' })).toHaveAttribute('href', '/rss');
     expect(links.getByRole('link', { name: 'GitHub' })).toHaveAttribute('rel', 'me noopener noreferrer');
-  });
-});
-
-describe('Browser', () => {
-  it('names the browser it runs in', () => {
-    vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(
-      'Mozilla/5.0 (Macintosh; rv:133.0) Gecko/20100101 Firefox/133.0'
-    );
-    render(<Browser />);
-
-    expect(screen.getByText('Firefox')).toBeInTheDocument();
   });
 });

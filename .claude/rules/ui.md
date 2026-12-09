@@ -299,10 +299,8 @@ lifting to `--wash-lift` (the same step in both themes) rather than taking an ed
 and its items are inset by `mx-1` so a highlight reads as a card lifting out of the list
 rather than a band across it.
 
-**`SiteFooter` is additional**: under an article it follows the closing note and the
-signature rather than replacing them. The home page reads the site (commit, browser,
-time in France, dimensions, build month, source), an article reads itself (published,
-updated, reading time, its `.mdx`, its Markdown twin). The live readings compute in the
-browser and render `-` on the server, so nothing mismatches on hydration. Its bottom
-padding clears what covers the foot: the home list's 160px blur, the article's fade and
-the phone's island. `SelectionFrame`'s corners drag on a rubber band and spring back.
+**`SiteFooter` is additional**, and only under an article: it follows the closing note
+and the signature rather than replacing them, and reads the article (published, updated,
+reading time, views, its `.mdx`, its Markdown twin). The home page has none: its split
+layout has no foot to hold one. Its bottom padding clears the article's fade and the
+phone's island. `SelectionFrame`'s corners drag on a rubber band and spring back.

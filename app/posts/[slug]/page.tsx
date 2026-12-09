@@ -5,7 +5,6 @@ import { notFound } from 'next/navigation';
 import { AnnouncePost } from '@/app/_components/DynamicIsland';
 import Anchor from '@/components/prose/Anchor/Anchor';
 import { ScrambledText } from '@/components/shared/ScrambledText';
-import { postReadings, SiteFooter } from '@/components/shared/SiteFooter';
 import siteConfig from '@/config/site';
 import { postDate } from '@/lib/posts/post-date';
 import { getPosts } from '@/lib/posts/post-utils';
@@ -14,6 +13,7 @@ import { relativeTime } from '@/lib/posts/relative-time';
 import { postingData, serialize } from '@/lib/seo/structured-data';
 
 import PostFooter from './_components/PostFooter';
+import { postReadings, SiteFooter } from './_components/SiteFooter';
 import { UpdatedBadge } from './_components/UpdatedBadge';
 
 const { url, authorName, siteName, twitter } = siteConfig;

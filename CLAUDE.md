@@ -104,7 +104,7 @@ hardcode `dark` anywhere. The traps behind each of those are in
   `StatusPage` and `ErrorBody`, and `document.ts`, the fonts and body classes the root
   layout and `global-error` both need) and the homepage (`Home/`);
   `app/posts/[slug]/_components/` is the article page's (ReadingRail, ScrollFade,
-  UpdatedBadge, PostFooter).
+  UpdatedBadge, PostFooter, SiteFooter).
 - **`components/` is what more than one place uses**, by kind: `prose/` (what a post
   writes with), `media/`, `figures/` (the frame, the toolbox and the figures),
   `controls/`, `shared/`, and the shadcn primitives in `ui/` (added with
@@ -147,7 +147,6 @@ hardcode `dark` anywhere. The traps behind each of those are in
 | `config/code-theme.ts` | The Shiki theme, emitting token variables rather than colours |
 | `lib/page-scroll.ts` | The page's travel and the article's headings: the window scrolls, never a column |
 | `lib/visual-viewport.ts` | What the screen shows of the page, which a phone's keyboard and a pinch zoom change |
-| `components/shared/SiteFooter` | The footer under the home page and every article: its readings in a `SelectionFrame`, then the links |
 | `lib/utils.ts` | `cn()` |
 
 ## Testing
