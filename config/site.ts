@@ -14,6 +14,8 @@ const repository = 'https://github.com/LenySauzet/blog.lenysauzet.com'
 
 const email = 'contact@lenysauzet.com'
 
+const darkBackground = '#080b0f'
+
 const social = {
   work: authorUrl,
   contact: `mailto:${email}`,
@@ -34,7 +36,7 @@ const cdnPaths = {
 }
 
 const title = {
-  template: '%s - The Blog of Lény Sauzet',
+  template: '%s · The Blog of Lény Sauzet',
   default: 'The Blog of Lény Sauzet',
 }
 
@@ -58,9 +60,8 @@ const twitter = {
 
 const keywords = [
   'Lény Sauzet',
-  'Innovation Engineer',
+  'AI & Software Engineer',
   'Software Engineer',
-  'Full Stack Developer',
   'Blog',
   'AI Engineer',
   'Modern Web Architecture',
@@ -111,8 +112,8 @@ const manifest = {
   description,
   start_url: '/',
   display: 'standalone' as const,
-  background_color: '#09090b',
-  theme_color: '#1f3fad',
+  background_color: darkBackground,
+  theme_color: darkBackground,
   icons: [
     { src: '/static/icons/icon-192.png', sizes: '192x192', type: 'image/png' as const },
     { src: '/static/icons/icon-512.png', sizes: '512x512', type: 'image/png' as const },
@@ -138,6 +139,7 @@ const siteConfig = {
   social,
   email,
   repository,
+  darkBackground,
   calHandle,
   title,
   description,
@@ -165,7 +167,7 @@ export function getRootMetadata(): Metadata {
     },
     description,
     generator: 'Next.js',
-    applicationName: "Lény's Blog",
+    applicationName: title.default,
     referrer: 'origin-when-cross-origin',
     keywords,
     authors: [{ name: author.name, url: author.url }],

@@ -98,8 +98,10 @@ at twice its width, then covered by the same text in `--background`, so only the
 half shows and no inner contour crosses), fading out above the serif title, a paragraph of
 copy, and hatched bands at the page's sides on a wide screen. Home comes first and any
 button after it, so the arrow points away. The error pages call `retry()`, not `reset()`:
-it fetches the failed segment again. A slug no post has gets the root 404, posts being
-fully static (`dynamicParams = false`), so a per-post `not-found` would never render.
+it fetches the failed segment again. The 404 drops the canonical and `og:url` it would
+inherit, or every broken link would name the home page as its own. A slug no post has
+gets the root 404, posts being fully static (`dynamicParams = false`), so a per-post
+`not-found` would never render.
 
 **`global-error.tsx` replaces the root layout**, so it brings the layout's fonts and body
 classes (`app/_components/document.ts`, shared with the layout) and applies the stored

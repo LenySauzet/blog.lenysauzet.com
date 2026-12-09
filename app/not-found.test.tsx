@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import NotFound from './not-found';
+import NotFound, { metadata } from './not-found';
 
 describe('NotFound', () => {
   it('says the page does not exist and leads back home', () => {
@@ -17,5 +17,10 @@ describe('NotFound', () => {
 
     const read = screen.getAllByText('404').filter((node) => !node.closest('[aria-hidden]'));
     expect(read).toHaveLength(1);
+  });
+
+  it('claims no address of its own, or every broken link would name the home page', () => {
+    expect(metadata.alternates?.canonical).toBeNull();
+    expect(metadata.openGraph).toBeNull();
   });
 });

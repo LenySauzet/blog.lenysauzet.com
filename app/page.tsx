@@ -1,5 +1,6 @@
 import { SiteFooter, siteReadings } from '@/components/shared/SiteFooter';
 import { getPosts } from '@/lib/posts/post-utils';
+import { blogData, serialize } from '@/lib/seo/structured-data';
 
 import { IndexSection } from './_components/Home/IndexSection';
 import { PostsList } from './_components/Home/PostsList';
@@ -9,6 +10,7 @@ export default async function Page() {
 
   return (
     <div className="grid min-h-dvh grid-cols-1 overflow-x-clip lg:grid-cols-2">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serialize(blogData()) }} />
       <IndexSection />
       <div className="flex flex-col">
         <PostsList
