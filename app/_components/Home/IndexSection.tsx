@@ -2,7 +2,6 @@ import Logo from '@/components/shared/Logo';
 
 import { Backdrop } from './Backdrop';
 import { halftone } from './Backdrop/visuals/halftone';
-import { PanelReveal } from './PanelReveal';
 
 export function IndexSection() {
   return (
@@ -15,8 +14,6 @@ export function IndexSection() {
           Essays &amp; Experiments at the frontier of the web
         </h1>
       </div>
-
-      <PanelReveal />
     </div>
   );
 }

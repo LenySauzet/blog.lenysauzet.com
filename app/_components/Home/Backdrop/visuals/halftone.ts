@@ -34,6 +34,7 @@ precision highp float;
 uniform float uTime;
 uniform vec2 uResolution;
 uniform vec3 uColor;
+uniform float uStill;
 
 in vec2 vUv;
 
@@ -43,6 +44,7 @@ ${NOISE}
 
 const float CELL = 27.0;
 const float SCALE = 0.7;
+const vec2 GROW = vec2(0.45, 1.4);
 
 void main() {
   // Square cells whatever the frame's shape.
@@ -56,8 +58,11 @@ void main() {
   vec2 p = (cell / grid) * aspect * SCALE;
   float field = snoise(p + vec2(uTime * 0.03, uTime * -0.02)) * 0.5 + 0.5;
 
+  float pace = mix(GROW.x, GROW.y, fract(sin(dot(cell, vec2(12.9898, 78.233))) * 43758.5453));
+  float grown = max(uStill, 1.0 - pow(1.0 - clamp(uTime / pace, 0.0, 1.0), 3.0));
+
   // The cell is a unit square, so a radius past 0.5 would touch its neighbours.
-  float radius = (0.05 + 0.95 * smoothstep(0.02, 0.98, field)) * 0.52;
+  float radius = (0.05 + 0.95 * smoothstep(0.02, 0.98, field)) * 0.52 * grown;
   // The sharp region is bounded by a line climbing left to right; below it the dots
   // lose their edge and their weight with distance from that line. A halftone going
   // soft is exactly that, which is what makes it free where a filter would not be.
@@ -68,7 +73,7 @@ void main() {
   float edge = (1.0 / CELL) * (1.0 + soften * 11.0);
   float ink = 1.0 - smoothstep(radius - edge, radius + edge, length(within));
 
-  float alpha = ink * field * (1.0 - soften * 0.45);
+  float alpha = ink * field * (1.0 - soften * 0.45) * smoothstep(0.0, 0.2, grown);
   fragColor = vec4(uColor * alpha, alpha);
 }
 `,
