@@ -26,6 +26,8 @@ describe('structured data', () => {
     const posting = postingData(POST);
 
     expect(posting.url).toBe('https://blog.lenysauzet.com/posts/shaders');
+    expect(posting.image).toBe('https://blog.lenysauzet.com/posts/shaders/opengraph-image');
+    expect(posting.datePublished).toBe('2026-07-19');
     expect(posting.isPartOf['@id']).toBe(blogData()['@id']);
   });
 
