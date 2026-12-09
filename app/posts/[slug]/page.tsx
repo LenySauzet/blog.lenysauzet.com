@@ -35,6 +35,7 @@ export async function generateMetadata({
     return {
       title: metadata.title,
       description: metadata.description,
+      ...(metadata.draft && { robots: { index: false, follow: false } }),
       alternates: {
         canonical: postUrl,
         types: { 'text/markdown': `${postUrl}/index.md` },

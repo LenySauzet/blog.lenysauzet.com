@@ -48,7 +48,8 @@ export const metadata = {
 The slug is the filename. Posts load via dynamic `import()` at build time
 (`generateStaticParams` + `dynamicParams = false` in `app/posts/[slug]/page.tsx`).
 `getPosts()` in `lib/posts/post-utils.ts` reads `content/` and imports each file's metadata;
-it excludes drafts unless asked, so the feed, RSS and sitemap never leak them.
+it excludes drafts unless asked, so the feed, RSS and sitemap never leak them, and a
+draft's page and its Markdown twin ask search engines not to index them.
 
 `updated` is set by hand, so it means "changed in a way worth telling a reader
 about" rather than "touched". It feeds the header badge and OpenGraph's
