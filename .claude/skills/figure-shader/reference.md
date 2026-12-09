@@ -85,3 +85,8 @@ string has moved: `getComputedStyle` measured 8.1us under 6x CPU throttling, and
 runs of one build spread p95 from 9.8 to 10.8 and the worst frame from 13.6 to 110.7,
 so a per-frame read is well under the noise. Reduced motion stops the clock, not the
 read, so the accent still follows a theme flip.
+
+**The panel arrives by its dots growing**, from nothing to their size in a wave from the
+top left, timed on `uTime` so it starts on the first frame drawn. There is no veil over
+it: a `backdrop-filter` over a canvas re-blurs every frame. `uStill` shows them grown
+under reduced motion, where `uTime` never moves.

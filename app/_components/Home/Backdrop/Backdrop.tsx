@@ -26,7 +26,13 @@ export function Backdrop({ visual, className }: BackdropProps) {
 
   return (
     <div aria-hidden className={cn('pointer-events-none absolute inset-0 overflow-hidden', className)}>
-      <Shader fragment={visual.fragment} colors={COLORS} playing={playing} className="absolute inset-0" />
+      <Shader
+        fragment={visual.fragment}
+        uniforms={{ uStill: playing ? 0 : 1 }}
+        colors={COLORS}
+        playing={playing}
+        className="absolute inset-0"
+      />
 
       {/* No backdrop-filter: over a canvas redrawn every frame it re-blurs every frame. */}
       <div className="absolute inset-0" style={{ background: EDGE_FADE }} />
