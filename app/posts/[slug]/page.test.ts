@@ -6,6 +6,10 @@ vi.mock('@/content/demo.mdx', () => ({
   metadata: { title: 'A Post', description: 'What it says.', date: '2026-10-29' },
 }));
 
+vi.mock('@/content/sketch.mdx', () => ({
+  metadata: { title: 'A Sketch', description: 'Not yet.', date: '2026-10-29', draft: true },
+}));
+
 const metadataOf = (slug: string) => generateMetadata({ params: Promise.resolve({ slug }) });
 
 describe('generateMetadata', () => {
@@ -18,5 +22,10 @@ describe('generateMetadata', () => {
 
     expect(openGraph?.title).toBe('A Post · The Blog of Lény Sauzet');
     expect(twitter?.title).toBe('A Post · The Blog of Lény Sauzet');
+  });
+
+  it('keeps a draft out of search engines, which can still reach it by URL', async () => {
+    expect((await metadataOf('sketch')).robots).toEqual({ index: false, follow: false });
+    expect((await metadataOf('demo')).robots).toBeUndefined();
   });
 });
