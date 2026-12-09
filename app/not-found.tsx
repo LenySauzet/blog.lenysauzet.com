@@ -5,7 +5,12 @@ import Anchor from '@/components/prose/Anchor/Anchor';
 import { PaletteShortcut } from './_components/PaletteShortcut';
 import { StatusPage } from './_components/StatusPage';
 
-export const metadata: Metadata = { title: 'Page not found' };
+export const metadata: Metadata = {
+  title: 'Page not found',
+  alternates: { canonical: null },
+  openGraph: null,
+  twitter: null,
+};
 
 export default function NotFound() {
   return (

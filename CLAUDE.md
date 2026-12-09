@@ -143,6 +143,7 @@ hardcode `dark` anywhere. The traps behind each of those are in
 | `components/prose/Table` | A table as an article reads it |
 | `lib/shader/engine.ts`, `components/figures/Shader` | The one WebGL 2 engine, it as a component, and shared GLSL in `glsl.ts` |
 | `config/site.ts` | Site metadata, SEO, CDN origin, `getRootMetadata()` |
+| `lib/seo/structured-data.ts` | schema.org for the home page and each article, crediting the person the portfolio describes (`PERSON_ID`) |
 | `config/code-theme.ts` | The Shiki theme, emitting token variables rather than colours |
 | `lib/page-scroll.ts` | The page's travel and the article's headings: the window scrolls, never a column |
 | `lib/visual-viewport.ts` | What the screen shows of the page, which a phone's keyboard and a pinch zoom change |

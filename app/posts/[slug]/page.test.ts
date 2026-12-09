@@ -16,7 +16,7 @@ describe('generateMetadata', () => {
   it('names the site in the social titles, which the template does not reach', async () => {
     const { openGraph, twitter } = await metadataOf('demo');
 
-    expect(openGraph?.title).toBe('A Post - The Blog of Lény Sauzet');
-    expect(twitter?.title).toBe('A Post - The Blog of Lény Sauzet');
+    expect(openGraph?.title).toBe('A Post · The Blog of Lény Sauzet');
+    expect(twitter?.title).toBe('A Post · The Blog of Lény Sauzet');
   });
 });

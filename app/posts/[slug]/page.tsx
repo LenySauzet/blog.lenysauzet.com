@@ -11,6 +11,7 @@ import { postDate } from '@/lib/posts/post-date';
 import { getPosts } from '@/lib/posts/post-utils';
 import { readingTimeOf } from '@/lib/posts/reading-time';
 import { relativeTime } from '@/lib/posts/relative-time';
+import { postingData, serialize } from '@/lib/seo/structured-data';
 
 import PostFooter from './_components/PostFooter';
 import { UpdatedBadge } from './_components/UpdatedBadge';
@@ -29,7 +30,7 @@ export async function generateMetadata({
     const postUrl = `${url}/posts/${slug}`;
 
     // The root layout's template suffixes the page title, but not the social ones.
-    const pageTitle = `${metadata.title} - ${siteName}`;
+    const pageTitle = `${metadata.title} · ${siteName}`;
 
     return {
       title: metadata.title,
@@ -71,6 +72,10 @@ export default async function Page({
     const minutes = await readingTimeOf(slug);
     return (
       <article className="flex flex-col gap-8 pt-28 sm:pt-56 px-4">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serialize(postingData({ slug, ...metadata })) }}
+        />
         <AnnouncePost title={metadata.title} shortTitle={metadata.shortTitle} />
         <div className="w-full min-w-0 max-w-2xl mx-auto">
           <div className="mb-3">
