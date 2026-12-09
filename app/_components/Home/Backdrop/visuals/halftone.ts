@@ -59,7 +59,8 @@ void main() {
   vec2 p = (cell / grid) * aspect * SCALE;
   float field = snoise(p + vec2(uTime * 0.03, uTime * -0.02)) * 0.5 + 0.5;
 
-  float delay = SPREAD * length(vec2(vUv.x, 1.0 - vUv.y)) / sqrt(2.0);
+  vec2 centre = (cell + 0.5) / grid;
+  float delay = SPREAD * length(vec2(centre.x, 1.0 - centre.y)) / sqrt(2.0);
   float grown = max(uStill, 1.0 - pow(1.0 - clamp((uTime - delay) / GROW, 0.0, 1.0), 3.0));
 
   // The cell is a unit square, so a radius past 0.5 would touch its neighbours.

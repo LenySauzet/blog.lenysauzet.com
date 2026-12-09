@@ -87,6 +87,6 @@ so a per-frame read is well under the noise. Reduced motion stops the clock, not
 read, so the accent still follows a theme flip.
 
 **The panel arrives by its dots growing**, from nothing to their size in a wave from the
-top left, timed on `uTime` so it starts on the first frame drawn. There is no veil over
-it: a `backdrop-filter` over a canvas re-blurs every frame. `uStill` shows them grown
-under reduced motion, where `uTime` never moves.
+top left, timed on `uTime`: it starts once the canvas is on screen and replays on
+every mount. There is no veil over it: a `backdrop-filter` over a canvas re-blurs every
+frame. `uStill` shows them grown under reduced motion, where `uTime` never moves.
