@@ -32,9 +32,9 @@ export function PostsList({ posts }: { posts: Post[] }) {
         }}
       />
 
-      <div className="pointer-events-none fixed bottom-0 right-0 left-0 z-10 h-8 lg:left-1/2 bg-linear-to-t from-background from-25% to-transparent" />
+      <div className="pointer-events-none fixed bottom-0 right-0 left-0 z-10 h-8 lg:left-1/2 bg-linear-to-t from-background from-25% to-transparent supports-[-webkit-touch-callout:none]:hidden" />
       <div
-        className="pointer-events-none fixed bottom-0 right-0 left-0 z-20 h-40 lg:left-1/2 backdrop-blur-sm bg-background/40"
+        className="pointer-events-none fixed bottom-0 right-0 left-0 z-20 h-40 lg:left-1/2 backdrop-blur-sm bg-background/40 supports-[-webkit-touch-callout:none]:hidden"
         style={{
           maskImage: 'linear-gradient(to top, black 25%, transparent 100%)',
           WebkitMaskImage:
