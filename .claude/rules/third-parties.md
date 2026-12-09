@@ -7,7 +7,7 @@ paths:
   - "lib/services/views.ts"
   - "app/api/views/**"
   - "lib/posts/post-exists.ts"
-  - "components/shared/SiteFooter/ViewCount.tsx"
+  - "app/posts/*/_components/SiteFooter/ViewCount.tsx"
 ---
 
 # Third parties: cal.com, Buy Me a Coffee and Upstash

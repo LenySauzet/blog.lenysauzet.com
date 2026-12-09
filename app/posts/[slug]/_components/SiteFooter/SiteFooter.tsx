@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import siteConfig from '@/config/site';
 import { cn } from '@/lib/utils';
 
-import { SelectionFrame } from '../SelectionFrame';
+import { SelectionFrame } from './SelectionFrame';
 
 export interface Reading {
   label: string;

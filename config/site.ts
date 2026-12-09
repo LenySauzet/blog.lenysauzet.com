@@ -49,8 +49,6 @@ const descriptionShort =
 const author = {
   name: 'Lény Sauzet',
   url: authorUrl,
-  country: 'France',
-  timeZone: 'Europe/Paris',
 }
 
 const twitter = {

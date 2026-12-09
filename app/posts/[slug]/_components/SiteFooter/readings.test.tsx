@@ -1,14 +1,10 @@
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 
 import siteConfig from '@/config/site';
 
-import { postReadings, siteReadings } from './readings';
+import { postReadings } from './readings';
 import { SiteFooter } from './SiteFooter';
-
-vi.mock('@/lib/build-info', () => ({
-  buildInfo: { commit: undefined, builtAt: new Date('2026-11-30T23:30:00Z') },
-}));
 
 const POST = { slug: 'shaders', date: '2026-07-19', minutes: 5 };
 
@@ -30,15 +26,5 @@ describe('postReadings', () => {
     render(<SiteFooter readings={postReadings(POST)} />);
 
     expect(screen.getByText('Updated').nextElementSibling).toHaveTextContent('-');
-  });
-});
-
-describe('siteReadings', () => {
-  it('names a build without a commit local, and dates it in France', () => {
-    render(<SiteFooter readings={siteReadings()} />);
-
-    expect(screen.getByText('local')).toBeInTheDocument();
-    expect(screen.getByText(`Time in ${siteConfig.author.country}`)).toBeInTheDocument();
-    expect(screen.getByText('Dec 2026')).toBeInTheDocument();
   });
 });
