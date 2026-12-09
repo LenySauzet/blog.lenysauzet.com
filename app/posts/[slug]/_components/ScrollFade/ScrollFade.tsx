@@ -9,7 +9,11 @@ export default function ScrollFade({ className }: { className?: string }) {
     <div
       data-slot="scroll-fade"
       aria-hidden="true"
-      className={cn('pointer-events-none fixed inset-x-0 bottom-0 z-40 h-24', className)}
+      className={cn(
+        'pointer-events-none fixed inset-x-0 bottom-0 z-40 h-24',
+        'supports-[-webkit-touch-callout:none]:hidden',
+        className
+      )}
     >
       <div className={cn('absolute inset-0 backdrop-blur-[4px]', FADE)} />
       <div className={cn('absolute inset-0 bg-background', FADE)} />

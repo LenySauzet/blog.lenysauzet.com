@@ -44,6 +44,10 @@ What the shape forces:
   `ScrollFade` is built the same way for the same reason, 1.20 against 0.12 across its
   band, and `lib/fade.ts` now offers no way to paint a colour ramp at all. `ScrollFade` fades
   the foot of an article only: a band at the top would wash over media scrolling under it.
+  **It is hidden on iOS and iPadOS** (`supports-[-webkit-touch-callout:none]`), as are the home
+  page's foot layers in `PostsList`: while a full-width fixed box sits at the foot,
+  Safari 26 stops drawing the page under its floating toolbar and paints a solid band,
+  measured in the simulator. Safari fades the page under its toolbar itself.
 - **The veil holds at full across less than a third of the panel**, then falls along
   `EASED`. Held as far as the title itself it is a flat slab where a dissolve belongs,
   and the blur carries legibility under a title long before the colour has to. A
