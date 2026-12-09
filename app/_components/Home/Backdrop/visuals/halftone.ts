@@ -44,8 +44,7 @@ ${NOISE}
 
 const float CELL = 27.0;
 const float SCALE = 0.7;
-const float GROW = 0.9;
-const float SPREAD = 0.8;
+const vec2 GROW = vec2(0.45, 1.4);
 
 void main() {
   // Square cells whatever the frame's shape.
@@ -59,9 +58,8 @@ void main() {
   vec2 p = (cell / grid) * aspect * SCALE;
   float field = snoise(p + vec2(uTime * 0.03, uTime * -0.02)) * 0.5 + 0.5;
 
-  vec2 centre = (cell + 0.5) / grid;
-  float delay = SPREAD * length(vec2(centre.x, 1.0 - centre.y)) / sqrt(2.0);
-  float grown = max(uStill, 1.0 - pow(1.0 - clamp((uTime - delay) / GROW, 0.0, 1.0), 3.0));
+  float pace = mix(GROW.x, GROW.y, fract(sin(dot(cell, vec2(12.9898, 78.233))) * 43758.5453));
+  float grown = max(uStill, 1.0 - pow(1.0 - clamp(uTime / pace, 0.0, 1.0), 3.0));
 
   // The cell is a unit square, so a radius past 0.5 would touch its neighbours.
   float radius = (0.05 + 0.95 * smoothstep(0.02, 0.98, field)) * 0.52 * grown;
