@@ -7,6 +7,7 @@ paths:
   - "components/prose/Details/**"
   - "components/controls/EmailInput/**"
   - "components/controls/PasswordInput/**"
+  - "app/posts/*/_components/SiteFooter/**"
 ---
 
 # Primitives and controls
