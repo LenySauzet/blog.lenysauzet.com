@@ -3,7 +3,7 @@
 The blog of [Lény Sauzet](https://lenysauzet.com): software and AI, explained with
 figures the reader can play with. Live at **[blog.lenysauzet.com](https://blog.lenysauzet.com)**.
 
-[![The blog](https://cdn.lenysauzet.com/portfolio/projects/blog/cover.jpg)](https://blog.lenysauzet.com)
+https://github.com/user-attachments/assets/51ee5cf3-7283-4a32-8f16-f6220a5439bb
 
 ## What's inside
 
