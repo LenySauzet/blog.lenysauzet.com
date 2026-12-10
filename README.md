@@ -9,7 +9,7 @@
   </p>
 </div>
 
-<a href="https://blog.lenysauzet.com"><img src="https://cdn.lenysauzet.com/portfolio/projects/blog/readme.webp" alt="The blog: an article, its figures and its reading rail"></a>
+<a href="https://blog.lenysauzet.com"><img src="https://cdn.lenysauzet.com/portfolio/projects/blog/readme-loop.webp" alt="The blog: an article, its figures and its reading rail"></a>
 
 Articles about web development, shaders, real-time 3D, creative coding and software
 engineering, written to build intuition through interactive experiences and
